@@ -1,7 +1,12 @@
 import { create } from 'zustand'
-import { certificateTabId, previewTabId, type TabId } from '@/content/files'
+import { certificateTabId, previewTabId, type FileId, type TabId } from '@/content/files'
 
 export type SidebarView = 'explorer' | 'search'
+
+export const MAX_RECIENTES = 5
+
+// Las vistas previas y los certificados no cuentan como «archivos abiertos recientemente»
+const esArchivo = (id: TabId): id is FileId => !id.includes(':')
 
 // Pestaña que queda activa al cerrar `cerrada`: la vecina de la derecha o, si no hay, la de la izquierda
 export function activeAfterClosing(
@@ -18,6 +23,8 @@ export function activeAfterClosing(
 interface WorkspaceState {
   tabs: TabId[]
   activeId: TabId | null
+  // Archivos abiertos en esta sesión, del más reciente al más antiguo (menú Archivo)
+  recent: FileId[]
   sidebarVisible: boolean
   sidebarView: SidebarView
   openFile: (id: TabId) => void
@@ -38,6 +45,7 @@ interface WorkspaceState {
 export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
   tabs: ['home'],
   activeId: 'home',
+  recent: ['home'],
   sidebarVisible: true,
   sidebarView: 'explorer',
 
@@ -45,6 +53,9 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
     set((estado) => ({
       tabs: estado.tabs.includes(id) ? estado.tabs : [...estado.tabs, id],
       activeId: id,
+      recent: esArchivo(id)
+        ? [id, ...estado.recent.filter((previo) => previo !== id)].slice(0, MAX_RECIENTES)
+        : estado.recent,
     })),
 
   openPreview: (idProyecto) => get().openFile(previewTabId(idProyecto)),
