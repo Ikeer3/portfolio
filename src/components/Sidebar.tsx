@@ -19,10 +19,10 @@ export function Sidebar() {
         {sidebarView === 'explorer' ? (
           <FileTree />
         ) : (
-          <p className="px-4 text-[13px] text-fg-muted">{ui.soon}</p>
+          <p className="px-4 text-[0.8125rem] text-fg-muted">{ui.soon}</p>
         )}
       </div>
-      <div className="flex flex-col gap-1 border-t border-line p-2 text-[13px]">
+      <div className="flex flex-col gap-1 border-t border-line p-2 text-[0.8125rem]">
         <button
           type="button"
           aria-disabled="true"

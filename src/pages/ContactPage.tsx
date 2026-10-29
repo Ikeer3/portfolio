@@ -82,7 +82,7 @@ function ContactForm() {
         }
         return (
           <div key={campo} className="flex flex-col gap-1.5">
-            <label htmlFor={id} className="text-[13px] font-semibold">
+            <label htmlFor={id} className="text-[0.8125rem] font-semibold">
               {ui.labels[campo]}
             </label>
             {campo === 'mensaje' ? (
@@ -121,7 +121,7 @@ function ContactForm() {
       >
         {ui.submit}
       </button>
-      <p role="status" className="text-[13px] text-fg-muted">
+      <p role="status" className="text-[0.8125rem] text-fg-muted">
         {aviso && ui.soon(correo)}
       </p>
     </form>

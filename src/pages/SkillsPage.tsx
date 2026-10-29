@@ -19,7 +19,7 @@ function CategoryCard({ categoria }: { categoria: SkillCategory }) {
         {categoria.habilidades.map((habilidad) => (
           <li
             key={habilidad.nombre}
-            className="flex items-center justify-between gap-3 py-2 text-[13px]"
+            className="flex items-center justify-between gap-3 py-2 text-[0.8125rem]"
           >
             <span className="text-fg">{habilidad.nombre}</span>
             <span className="inline-flex items-center gap-1.5 text-fg-muted">

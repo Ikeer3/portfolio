@@ -55,7 +55,9 @@ export function ReadmePage() {
             <ul className="flex flex-col gap-3">
               {categorias.map((categoria) => (
                 <li key={categoria.id} className="flex flex-col gap-1.5">
-                  <span className="text-[13px] font-semibold">{categoria.titulo}</span>
+                  <span className="text-[0.8125rem] font-semibold">
+                    {categoria.titulo}
+                  </span>
                   <span className="flex flex-wrap gap-1.5">
                     {categoria.habilidades.map((habilidad) => (
                       <code

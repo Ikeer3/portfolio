@@ -87,7 +87,7 @@ export function ThemePicker() {
           tabIndex={-1}
           aria-label={ui.themePickerTitle}
           onKeyDown={alTeclear}
-          className="absolute right-0 bottom-full z-20 mb-2 w-64 overflow-hidden rounded-md border border-line bg-sidebar text-[13px] text-fg shadow-2xl"
+          className="absolute right-0 bottom-full z-20 mb-2 w-64 overflow-hidden rounded-md border border-line bg-sidebar text-[0.8125rem] text-fg shadow-2xl"
         >
           <p className="border-b border-line px-4 py-2.5 text-xs font-semibold tracking-wider text-fg-muted">
             {ui.themePickerTitle}

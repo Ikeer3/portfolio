@@ -26,7 +26,7 @@ export function AboutPage() {
           <h2 className="font-display text-lg font-semibold text-accent">
             {profile.enfoqueActual.titulo}
           </h2>
-          <ul className="mt-3 flex list-disc flex-col gap-2 pl-5 text-[13px] text-fg">
+          <ul className="mt-3 flex list-disc flex-col gap-2 pl-5 text-[0.8125rem] text-fg">
             {profile.enfoqueActual.items.map((item) => (
               <li key={item}>{item}</li>
             ))}

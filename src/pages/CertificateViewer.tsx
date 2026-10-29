@@ -7,7 +7,7 @@ import { certificateIdOf, type CertificateTabId } from '@/content/files'
 import { formatDate } from '@/lib/period'
 
 const BOTON =
-  'inline-flex items-center gap-1.5 rounded border border-line px-3 py-1.5 text-[13px] hover:border-accent hover:bg-hover'
+  'inline-flex items-center gap-1.5 rounded border border-line px-3 py-1.5 text-[0.8125rem] hover:border-accent hover:bg-hover'
 
 // Visor de un certificado: la imagen ocupa el área del editor, con descarga del PDF original,
 // enlace de verificación (si existe) y alternancia entre ajustar al ancho y tamaño real.
@@ -29,7 +29,7 @@ export function CertificateViewer({ id }: { id: CertificateTabId }) {
         aria-label={ui.certificate.toolbarLabel}
         className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-sidebar px-4 py-2"
       >
-        <p className="flex min-w-0 items-center gap-2 text-[13px]">
+        <p className="flex min-w-0 items-center gap-2 text-[0.8125rem]">
           <FileIcon tipo="pdf" />
           <span className="truncate font-semibold">{certificacion.nombre}</span>
           <span className="text-fg-muted">

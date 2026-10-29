@@ -79,7 +79,7 @@ export function HomePage() {
             <SmartLink
               href={enlace.url}
               externo={enlace.externo}
-              className="inline-flex items-center gap-2 rounded border border-line px-3 py-2 text-[13px] hover:bg-hover"
+              className="inline-flex items-center gap-2 rounded border border-line px-3 py-2 text-[0.8125rem] hover:bg-hover"
             >
               <ContactIcon icono={enlace.icono} className="size-4" />
               {enlace.etiqueta}

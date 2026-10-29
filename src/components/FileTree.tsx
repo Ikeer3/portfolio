@@ -36,7 +36,7 @@ export function FileTree() {
   )
 
   return (
-    <nav aria-label={ui.foldersLabel} className="text-[13px]">
+    <nav aria-label={ui.foldersLabel} className="text-[0.8125rem]">
       <ul>
         {FOLDERS.map((carpeta) => (
           <li key={carpeta}>

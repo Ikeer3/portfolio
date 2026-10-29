@@ -49,7 +49,7 @@ export function TabBar() {
           <div
             key={id}
             role="presentation"
-            className={`flex shrink-0 items-center border-r border-line text-[13px] ${
+            className={`flex shrink-0 items-center border-r border-line text-[0.8125rem] ${
               activa
                 ? 'bg-bg text-fg shadow-[inset_0_2px_0_var(--accent)]'
                 : 'text-fg-muted hover:bg-hover'

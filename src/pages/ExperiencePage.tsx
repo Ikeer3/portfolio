@@ -17,9 +17,9 @@ function MilestoneItem({ hito }: { hito: Milestone }) {
         {formatPeriod(hito.desde, hito.hasta, experience.presente)}
       </p>
       <h3 className="mt-1 font-semibold text-fg">{hito.titulo}</h3>
-      <p className="text-[13px] text-fg-muted">{hito.lugar}</p>
+      <p className="text-[0.8125rem] text-fg-muted">{hito.lugar}</p>
       {hito.detalles.length > 0 && (
-        <ul className="mt-2 flex list-disc flex-col gap-1 pl-5 text-[13px] text-fg">
+        <ul className="mt-2 flex list-disc flex-col gap-1 pl-5 text-[0.8125rem] text-fg">
           {hito.detalles.map((detalle) => (
             <li key={detalle}>{detalle}</li>
           ))}
@@ -78,7 +78,7 @@ export function ExperiencePage() {
                   loading="lazy"
                   className="block aspect-[16/10] w-full border-b border-line bg-white object-cover object-top"
                 />
-                <span className="flex flex-col gap-1 p-4 text-[13px]">
+                <span className="flex flex-col gap-1 p-4 text-[0.8125rem]">
                   <span className="font-semibold text-fg">{certificacion.nombre}</span>
                   <span className="text-fg-muted">
                     {certificacion.entidad} · {ui.issuedOn}{' '}

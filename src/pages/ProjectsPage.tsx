@@ -29,7 +29,7 @@ function ProjectCard({ proyecto }: { proyecto: Project }) {
 
       <p className="text-fg">{proyecto.descripcion}</p>
       {proyecto.rol && (
-        <p className="border-l-2 border-accent pl-3 text-[13px] text-fg-muted">
+        <p className="border-l-2 border-accent pl-3 text-[0.8125rem] text-fg-muted">
           {proyecto.rol}
         </p>
       )}
@@ -48,7 +48,7 @@ function ProjectCard({ proyecto }: { proyecto: Project }) {
             key={enlace.url}
             href={enlace.url}
             externo
-            className="inline-flex items-center gap-1.5 rounded border border-line px-3 py-1.5 text-[13px] hover:bg-hover"
+            className="inline-flex items-center gap-1.5 rounded border border-line px-3 py-1.5 text-[0.8125rem] hover:bg-hover"
           >
             {enlace.etiqueta}
             <span className="sr-only"> · {proyecto.titulo}</span>
@@ -59,7 +59,7 @@ function ProjectCard({ proyecto }: { proyecto: Project }) {
           <button
             type="button"
             onClick={() => openPreview(proyecto.id)}
-            className="rounded bg-accent px-3 py-1.5 text-[13px] font-semibold text-bg hover:opacity-90"
+            className="rounded bg-accent px-3 py-1.5 text-[0.8125rem] font-semibold text-bg hover:opacity-90"
           >
             {ui.showPreview}
             <span className="sr-only"> · {proyecto.titulo}</span>

@@ -7,7 +7,7 @@ export function MenuBar() {
   return (
     <nav
       aria-label={ui.menuBar.label}
-      className="flex h-8 items-center overflow-x-auto border-b border-line bg-sidebar px-2 text-[13px]"
+      className="flex h-8 items-center overflow-x-auto border-b border-line bg-sidebar px-2 text-[0.8125rem]"
     >
       <ul className="flex">
         {ui.menuBar.items.map((etiqueta) => (
