@@ -39,6 +39,8 @@ interface WorkspaceState {
   toggleSidebar: () => void
   // Muestra una vista en la barra lateral; si ya era la visible, oculta la barra
   showSidebarView: (vista: SidebarView) => void
+  // Muestra una vista de la barra lateral sin ocultarla si ya estaba visible
+  revealSidebarView: (vista: SidebarView) => void
 }
 
 // Las pestañas NO se recuerdan al recargar: siempre arranca solo con home.tsx
@@ -74,6 +76,8 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
   prevTab: () => moverPestana(get, set, -1),
 
   toggleSidebar: () => set((estado) => ({ sidebarVisible: !estado.sidebarVisible })),
+
+  revealSidebarView: (vista) => set({ sidebarVisible: true, sidebarView: vista }),
 
   showSidebarView: (vista) =>
     set((estado) =>

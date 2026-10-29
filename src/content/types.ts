@@ -1,4 +1,5 @@
 import type { FileId } from './files'
+import type { CommandId } from '@/lib/commands/definitions'
 
 // Todos los textos de la interfaz. Cada idioma implementa esta misma forma,
 // así TypeScript avisa si falta alguna traducción.
@@ -38,6 +39,14 @@ export interface UiStrings {
     themePickerTitle: string
     language: string
     previewLanguage: string
+  }
+  commands: Record<CommandId, string>
+  toasts: {
+    emailCopied: string
+    emailCopyFailed: (correo: string) => string
+    themeChanged: (nombre: string) => string
+    fullscreenUnavailable: string
+    zoom: (porcentaje: number) => string
   }
   pages: {
     home: {

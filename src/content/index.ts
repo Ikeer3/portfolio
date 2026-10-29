@@ -7,11 +7,19 @@ export type { UiStrings } from './types'
 export type * from './data-types'
 
 // Hasta que exista el selector de idioma (fase 11) la interfaz siempre está en español
-export function useUi(): UiStrings {
+export function getUi(): UiStrings {
   return uiEs
 }
 
+export function useUi(): UiStrings {
+  return getUi()
+}
+
 // Datos de contenido (perfil, proyectos, habilidades...) en el idioma activo
-export function useContent(): PortfolioContent {
+export function getContent(): PortfolioContent {
   return contentEs
+}
+
+export function useContent(): PortfolioContent {
+  return getContent()
 }
