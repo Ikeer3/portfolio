@@ -40,7 +40,20 @@ export interface UiStrings {
     language: string
     previewLanguage: string
   }
+  palette: {
+    title: string
+    placeholder: string
+    commandsSection: string
+    filesSection: string
+    noResults: (consulta: string) => string
+    results: (cantidad: number) => string
+    soon: string
+    unavailable: string
+    hint: string
+  }
   commands: Record<CommandId, string>
+  // Palabras alternativas con las que también se encuentra cada comando en la paleta
+  commandKeywords: Partial<Record<CommandId, string>>
   toasts: {
     emailCopied: string
     emailCopyFailed: (correo: string) => string
