@@ -1,0 +1,87 @@
+import { describe, expect, it } from 'vitest'
+import { formatShortcut, getShortcut, matchesShortcut, SHORTCUTS } from './definitions'
+
+const evento = (parcial: Partial<KeyboardEvent>) => ({
+  key: '',
+  code: '',
+  ctrlKey: false,
+  metaKey: false,
+  altKey: false,
+  shiftKey: false,
+  ...parcial,
+})
+
+describe('matchesShortcut', () => {
+  const paleta = getShortcut('palette')
+
+  it('Ctrl+P activa la paleta en Windows y Linux, sin distinguir mayúsculas', () => {
+    expect(matchesShortcut(evento({ key: 'p', ctrlKey: true }), paleta, false)).toBe(true)
+    expect(matchesShortcut(evento({ key: 'P', ctrlKey: true }), paleta, false)).toBe(true)
+  })
+
+  it('en Mac se usa Cmd y Ctrl no cuenta', () => {
+    expect(matchesShortcut(evento({ key: 'p', metaKey: true }), paleta, true)).toBe(true)
+    expect(matchesShortcut(evento({ key: 'p', ctrlKey: true }), paleta, true)).toBe(false)
+  })
+
+  it('en Windows, Cmd (la tecla Windows) no activa el atajo', () => {
+    expect(matchesShortcut(evento({ key: 'p', metaKey: true }), paleta, false)).toBe(
+      false,
+    )
+  })
+
+  it('no se activa sin modificador ni con otros modificadores añadidos', () => {
+    expect(matchesShortcut(evento({ key: 'p' }), paleta, false)).toBe(false)
+    expect(
+      matchesShortcut(evento({ key: 'p', ctrlKey: true, shiftKey: true }), paleta, false),
+    ).toBe(false)
+    expect(
+      matchesShortcut(evento({ key: 'p', ctrlKey: true, altKey: true }), paleta, false),
+    ).toBe(false)
+  })
+
+  it('el acento grave se detecta por el código físico, no por el carácter', () => {
+    const terminal = getShortcut('terminal')
+    // En teclado español esta tecla produce una tecla muerta: key no es "`"
+    const dead = evento({ key: 'Dead', code: 'Backquote', ctrlKey: true })
+    expect(matchesShortcut(dead, terminal, false)).toBe(true)
+    expect(
+      matchesShortcut(
+        evento({ key: '`', code: 'Digit1', ctrlKey: true }),
+        terminal,
+        false,
+      ),
+    ).toBe(false)
+  })
+
+  it('los atajos sin tecla propia (historial) nunca coinciden', () => {
+    expect(
+      matchesShortcut(evento({ key: 'ArrowUp' }), getShortcut('history'), false),
+    ).toBe(false)
+  })
+})
+
+describe('formatShortcut', () => {
+  it('escribe Ctrl+tecla o ⌘tecla según la plataforma', () => {
+    expect(formatShortcut(getShortcut('palette'), false)).toBe('Ctrl+P')
+    expect(formatShortcut(getShortcut('palette'), true)).toBe('⌘P')
+    expect(formatShortcut(getShortcut('terminal'), false)).toBe('Ctrl+`')
+  })
+
+  it('los atajos sin modificador se escriben tal cual', () => {
+    expect(formatShortcut(getShortcut('close'), false)).toBe('Esc')
+    expect(formatShortcut(getShortcut('history'), true)).toBe('↑ / ↓')
+  })
+})
+
+describe('lista de atajos', () => {
+  it('incluye los seis atajos del prompt y ninguno que el navegador no deje interceptar', () => {
+    expect(SHORTCUTS.map((atajo) => atajo.id).sort()).toEqual(
+      ['assistant', 'close', 'history', 'palette', 'sidebar', 'terminal'].sort(),
+    )
+    for (const atajo of SHORTCUTS) {
+      expect(atajo.display).not.toMatch(/F11/i)
+      expect(atajo.key === 'c' && atajo.mod).toBe(false)
+    }
+  })
+})
