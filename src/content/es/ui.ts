@@ -4,7 +4,7 @@ export const uiEs: UiStrings = {
   soon: 'Próximamente',
   common: { newTab: '(se abre en una pestaña nueva)' },
   titleBar: {
-    searchLabel: 'Buscar archivos y comandos (Ctrl+P)',
+    searchLabel: 'Buscar archivos y comandos',
     windowLabel: 'Controles de ventana',
     close: 'Cerrar',
     minimize: 'Minimizar',
