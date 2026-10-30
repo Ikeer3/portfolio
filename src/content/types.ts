@@ -80,7 +80,6 @@ export interface UiStrings {
     themes: string
     quickActions: string
     shortcuts: string
-    allShortcuts: string
     close: string
   }
   commands: Record<CommandId, string>

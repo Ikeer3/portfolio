@@ -1,7 +1,10 @@
 import { useUi } from '@/content'
 import { CV_FILE } from '@/content/files'
+import { useRef } from 'react'
+import { useOverlayStore } from '@/store/overlays'
 import { useWorkspaceStore } from '@/store/workspace'
 import { Icon, type IconName } from './Icon'
+import { SettingsPopover } from './SettingsPopover'
 
 const BASE =
   'relative grid size-12 place-items-center text-on-activity opacity-80 hover:opacity-100'
@@ -17,6 +20,10 @@ export function ActivityBar() {
   const ui = useUi().activityBar
   const soon = useUi().soon
   const { sidebarVisible, sidebarView, showSidebarView } = useWorkspaceStore()
+  const ajustesAbiertos = useOverlayStore((estado) => estado.open === 'settings')
+  const toggleOverlay = useOverlayStore((estado) => estado.toggle)
+  const engranaje = useRef<HTMLButtonElement>(null)
+  const contenedorAjustes = useRef<HTMLLIElement>(null)
 
   // Elementos cuya función llega en fases posteriores
   const noDisponible = ({ etiqueta, icono }: ItemInactivo) => (
@@ -77,7 +84,28 @@ export function ActivityBar() {
         </li>
         {noDisponible({ etiqueta: ui.assistant, icono: 'sparkle' })}
       </ul>
-      <ul>{noDisponible({ etiqueta: ui.settings, icono: 'sliders' })}</ul>
+      <ul>
+        <li ref={contenedorAjustes} className="relative">
+          <button
+            ref={engranaje}
+            type="button"
+            aria-label={ui.settings}
+            title={ui.settings}
+            aria-haspopup="dialog"
+            aria-expanded={ajustesAbiertos}
+            onClick={() => toggleOverlay('settings')}
+            className={`${BASE} ${ajustesAbiertos ? 'opacity-100' : ''}`}
+          >
+            <Icon name="sliders" className="size-6" />
+          </button>
+          {ajustesAbiertos && (
+            <SettingsPopover
+              ancla={contenedorAjustes}
+              alCerrar={() => engranaje.current?.focus()}
+            />
+          )}
+        </li>
+      </ul>
     </nav>
   )
 }

@@ -98,6 +98,7 @@ export const COMMANDS: Record<CommandId, CommandDef> = {
     id: 'openPalette',
     atajo: 'palette',
     disponible: true,
+    rapida: true,
     run: abrirPaleta,
   },
   openFile: { id: 'openFile', atajo: 'palette', disponible: true, run: abrirPaleta },

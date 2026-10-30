@@ -92,7 +92,6 @@ export const uiEs: UiStrings = {
     themes: 'Tema de color',
     quickActions: 'Acciones rápidas',
     shortcuts: 'Atajos de teclado',
-    allShortcuts: 'Ver todos los atajos',
     close: 'Cerrar ajustes',
   },
   commands: {
