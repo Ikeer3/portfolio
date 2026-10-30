@@ -5,6 +5,7 @@ import { Overlays } from '@/components/Overlays'
 import { Sidebar } from '@/components/Sidebar'
 import { StatusBar } from '@/components/StatusBar'
 import { TitleBar } from '@/components/TitleBar'
+import { Toast } from '@/components/Toast'
 import { useGlobalShortcuts } from '@/hooks/useGlobalShortcuts'
 import { useWorkspaceStore } from '@/store/workspace'
 
@@ -25,6 +26,7 @@ export default function App() {
       </div>
       <StatusBar />
       <Overlays />
+      <Toast />
     </div>
   )
 }
