@@ -5,8 +5,8 @@ Permite retomar el trabajo en una conversación nueva sin perder el hilo.
 
 ## Estado actual
 
-- **Fase actual:** 5 · Paleta de comandos, atajos, menús y ajustes (pendiente de empezar)
-- **Fases completadas:** 1, 2, 3, 4
+- **Fase actual:** 6 · Búsqueda real (pendiente de empezar)
+- **Fases completadas:** 1, 2, 3, 4, 5
 - **Producción:** https://portfolio-iker-santos.vercel.app
 - **Repositorio:** https://github.com/Ikeer3/portfolio
 
@@ -77,6 +77,15 @@ Permite retomar el trabajo en una conversación nueva sin perder el hilo.
 - Para añadir otro certificado: copiar su PDF a `public/certificates/`, generar la imagen grande (1600 px) y la miniatura (480 px) con `pdftoppm -png -singlefile -scale-to-x 1600 -scale-to-y -1 archivo.pdf salida` y convertirlas a WebP, y añadir una entrada a `certificaciones`. Una prueba comprueba que los ficheros existen.
 - Los PDF de los certificados incluyen el nombre completo y, en el de Pearson, un código de credencial; el repositorio es público (decisión de Iker).
 
+- Fase 5: todas las acciones viven en un único registro (`src/lib/commands/definitions.ts`). Menús (`src/lib/menus.ts`), paleta (`src/lib/palette.ts`), ajustes y atajos leen de él, así que cualquier acción con atajo se puede lanzar también desde menú o paleta.
+- Los comandos de fases futuras (`toggleTerminal`, `newTerminal`, `clearTerminal`, `openAssistant`, `simpleView`, `playSnake`) ya están registrados con `disponible: false`: se muestran como «Próximamente». Al implementar cada fase basta con poner `disponible: true` y conectar su `run`.
+- Atajos (`src/lib/shortcuts/`): Ctrl/Cmd+P, B, K y acento grave (por `event.code === 'Backquote'`, que en teclado español es la tecla de º). Un atajo cuyo comando aún no existe NO se intercepta, para dejar al navegador su comportamiento. No se usan F11 ni Ctrl+Mayús+C porque no se pueden interceptar; F11 sale solo como referencia en el menú.
+- Paneles superpuestos con `Overlay` (diálogo modal con foco atrapado, Escape y retorno del foco). Solo hay uno abierto a la vez (`src/store/overlays.ts`).
+- Zoom: escala el tamaño de letra base de la página (70–150 %); todo el diseño está en `rem` (no usar `px` para tamaños de texto).
+- Archivos recientes del menú Archivo: se guardan solo en memoria de la sesión (máximo cinco).
+- Pantalla completa con la Fullscreen API; el estado se sincroniza con el navegador (`useFullscreenSync`). El botón verde de la barra de título sigue sin función, pendiente de que Iker la decida.
+- Excepciones de accesibilidad documentadas en el código: `Overlay` (clic en el fondo y teclado del diálogo) y las opciones de la paleta (patrón combobox).
+
 ## Pendientes
 
 - [PENDIENTE] Confirmar el estado actual del pull request nº 237 de WordPress/blueprints (no se ha podido verificar; la descripción no afirma su estado).
@@ -89,8 +98,8 @@ Permite retomar el trabajo en una conversación nueva sin perder el hilo.
 
 - [PENDIENTE] Iker indicará más adelante qué hacen los botones Cerrar y Pantalla completa de la barra de título (ahora son botones no disponibles).
 
-## Notas para la fase 5
+## Notas para la fase 6
 
-- Los menús, el buscador de la barra de título, el engranaje de Ajustes, Source control y el Asistente siguen como `aria-disabled` con «Próximamente».
-- Los botones de ventana (Cerrar, Minimizar, Pantalla completa) esperan que Iker indique su función; el menú Ver → Pantalla completa usará la Fullscreen API.
-- Móvil (fase 13): la barra lateral ocupa 240 px fijos y falta el menú hamburguesa.
+- La búsqueda de la barra lateral sigue mostrando «Próximamente»; el comando «Buscar en el portfolio» ya la abre. `src/lib/text.ts` (`normalize`) y `scoreMatch` de `src/lib/palette.ts` se pueden reutilizar.
+- Móvil (fase 13): la barra de menús no admite desbordamiento horizontal (los desplegables lo recortarían); hará falta el menú hamburguesa. La barra lateral ocupa 240 px fijos.
+- Comprobar a mano en navegadores reales: Ctrl+P (sin diálogo de impresión), Ctrl+B (sin barra de marcadores en Firefox) y Ctrl+K, además del acento grave. Las pruebas automáticas no pueden verificar esto.
