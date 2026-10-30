@@ -1,5 +1,6 @@
 import type { FileId } from './files'
 import type { CommandId } from '@/lib/commands/definitions'
+import type { MenuId } from '@/lib/menus'
 
 // Todos los textos de la interfaz. Cada idioma implementa esta misma forma,
 // así TypeScript avisa si falta alguna traducción.
@@ -13,7 +14,12 @@ export interface UiStrings {
     minimize: string
     fullscreen: string
   }
-  menuBar: { label: string; items: readonly string[] }
+  menuBar: {
+    label: string
+    titles: Record<MenuId, string>
+    recent: string
+    noRecent: string
+  }
   activityBar: {
     label: string
     explorer: string

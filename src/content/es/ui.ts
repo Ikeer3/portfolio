@@ -12,16 +12,18 @@ export const uiEs: UiStrings = {
   },
   menuBar: {
     label: 'Menús',
-    items: [
-      'Archivo',
-      'Editar',
-      'Ver',
-      'Ir',
-      'Ejecutar',
-      'Terminal',
-      'Ayuda',
-      'Asistente',
-    ],
+    titles: {
+      file: 'Archivo',
+      edit: 'Editar',
+      view: 'Ver',
+      go: 'Ir',
+      run: 'Ejecutar',
+      terminal: 'Terminal',
+      help: 'Ayuda',
+      assistant: 'Asistente',
+    },
+    recent: 'Abiertos recientemente',
+    noRecent: 'Sin archivos recientes',
   },
   activityBar: {
     label: 'Barra de actividad',
