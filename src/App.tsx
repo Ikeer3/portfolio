@@ -6,12 +6,14 @@ import { Sidebar } from '@/components/Sidebar'
 import { StatusBar } from '@/components/StatusBar'
 import { TitleBar } from '@/components/TitleBar'
 import { Toast } from '@/components/Toast'
+import { useFullscreenSync } from '@/hooks/useFullscreenSync'
 import { useGlobalShortcuts } from '@/hooks/useGlobalShortcuts'
 import { useWorkspaceStore } from '@/store/workspace'
 
 export default function App() {
   const sidebarVisible = useWorkspaceStore((estado) => estado.sidebarVisible)
   useGlobalShortcuts()
+  useFullscreenSync()
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-bg text-fg">
