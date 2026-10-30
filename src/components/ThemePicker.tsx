@@ -3,19 +3,7 @@ import { useUi } from '@/content'
 import { useDismiss } from '@/hooks/useDismiss'
 import { useThemeStore } from '@/store/theme'
 import { getTheme, THEMES, type Theme } from '@/themes'
-
-// Muestra del tema: mitad color de fondo, mitad color de acento
-function Muestra({ tema }: { tema: Theme }) {
-  return (
-    <span
-      aria-hidden="true"
-      style={{
-        background: `linear-gradient(135deg, ${tema.tokens.bg} 50%, ${tema.tokens.accent} 50%)`,
-      }}
-      className="size-5 shrink-0 rounded-full border border-line"
-    />
-  )
-}
+import { ThemeSwatch } from './ThemeSwatch'
 
 // Botón de la barra de estado + ventana emergente con los temas disponibles
 export function ThemePicker() {
@@ -112,7 +100,7 @@ export function ThemePicker() {
                         : ''
                     }`}
                   >
-                    <Muestra tema={tema} />
+                    <ThemeSwatch tema={tema} />
                     <span className="flex-1 font-semibold">{tema.nombre}</span>
                     {seleccionado && (
                       <span aria-hidden="true" className="text-accent">
