@@ -1,7 +1,7 @@
 import { ActivityBar } from '@/components/ActivityBar'
-import { CommandPalette } from '@/components/CommandPalette'
 import { EditorArea } from '@/components/EditorArea'
 import { MenuBar } from '@/components/MenuBar'
+import { Overlays } from '@/components/Overlays'
 import { Sidebar } from '@/components/Sidebar'
 import { StatusBar } from '@/components/StatusBar'
 import { TitleBar } from '@/components/TitleBar'
@@ -24,7 +24,7 @@ export default function App() {
         <EditorArea />
       </div>
       <StatusBar />
-      <CommandPalette />
+      <Overlays />
     </div>
   )
 }

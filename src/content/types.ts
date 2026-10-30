@@ -57,6 +57,32 @@ export interface UiStrings {
     unavailable: string
     hint: string
   }
+  shortcutsDialog: {
+    title: string
+    description: string
+    close: string
+    names: Record<
+      'palette' | 'sidebar' | 'terminal' | 'assistant' | 'close' | 'history',
+      string
+    >
+    terminalKeyNote: string
+    soon: string
+  }
+  aboutDialog: {
+    title: string
+    text: string
+    location: string
+    repository: string
+    close: string
+  }
+  settings: {
+    title: string
+    themes: string
+    quickActions: string
+    shortcuts: string
+    allShortcuts: string
+    close: string
+  }
   commands: Record<CommandId, string>
   // Palabras alternativas con las que también se encuentra cada comando en la paleta
   commandKeywords: Partial<Record<CommandId, string>>
