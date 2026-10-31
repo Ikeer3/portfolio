@@ -15,6 +15,7 @@ export interface UiStrings {
     minimize: string
     fullscreen: string
     exitFullscreen: string
+    restore: string
     // Mensajes que aparecen junto a los botones al intentar cerrar el portfolio
     closeJokes: readonly string[]
   }
@@ -89,6 +90,7 @@ export interface UiStrings {
   toasts: {
     regionLabel: string
     emailCopied: string
+    zenOn: string
     emailCopyFailed: (correo: string) => string
     themeChanged: (nombre: string) => string
     fullscreenUnavailable: string

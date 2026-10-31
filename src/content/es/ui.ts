@@ -10,6 +10,7 @@ export const uiEs: UiStrings = {
     minimize: 'Minimizar',
     fullscreen: 'Pantalla completa',
     exitFullscreen: 'Salir de pantalla completa',
+    restore: 'Salir del modo zen',
     closeJokes: [
       'No puedes cerrar un portfolio.',
       'Error 418: soy una tetera y no me cierro.',
@@ -123,6 +124,7 @@ export const uiEs: UiStrings = {
     copyEmail: 'Copiar correo',
     toggleSidebar: 'Alternar barra lateral',
     toggleFullscreen: 'Pantalla completa',
+    toggleZen: 'Modo zen',
     zoomIn: 'Acercar',
     zoomOut: 'Alejar',
     zoomReset: 'Restablecer zoom',
@@ -143,6 +145,7 @@ export const uiEs: UiStrings = {
     simpleView: 'cv clasico imprimir lineal',
     playSnake: 'juego jugar serpiente',
     toggleFullscreen: 'fullscreen completa',
+    toggleZen: 'concentracion minimizar sin distracciones calma',
     changeTheme: 'tema color oscuro claro ambar',
     downloadCv: 'curriculum descargar pdf',
     copyEmail: 'correo email mail portapapeles',
@@ -161,6 +164,7 @@ export const uiEs: UiStrings = {
   toasts: {
     regionLabel: 'Avisos',
     emailCopied: 'Correo copiado al portapapeles',
+    zenOn: 'Modo zen: respira. Pulsa Esc o el botón amarillo para volver',
     emailCopyFailed: (correo) => `No se pudo copiar. Mi correo es ${correo}`,
     themeChanged: (nombre) => `Tema: ${nombre}`,
     fullscreenUnavailable: 'Tu navegador no permite la pantalla completa aquí',

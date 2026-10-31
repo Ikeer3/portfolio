@@ -16,10 +16,14 @@ function aplicarZoom(porcentaje: number): void {
 interface ViewState {
   zoom: number
   fullscreen: boolean
+  // Modo zen: oculta las barras de menús, de actividad y lateral (sin tocar su estado guardado)
+  zen: boolean
   zoomIn: () => void
   zoomOut: () => void
   resetZoom: () => void
   setFullscreen: (activa: boolean) => void
+  setZen: (activo: boolean) => void
+  toggleZen: () => void
 }
 
 export const useViewStore = create<ViewState>((set, get) => {
@@ -31,9 +35,12 @@ export const useViewStore = create<ViewState>((set, get) => {
   return {
     zoom: 100,
     fullscreen: false,
+    zen: false,
     zoomIn: () => cambiar(get().zoom + ZOOM_STEP),
     zoomOut: () => cambiar(get().zoom - ZOOM_STEP),
     resetZoom: () => cambiar(100),
     setFullscreen: (activa) => set({ fullscreen: activa }),
+    setZen: (activo) => set({ zen: activo }),
+    toggleZen: () => set({ zen: !get().zen }),
   }
 })

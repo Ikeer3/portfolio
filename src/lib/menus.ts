@@ -35,6 +35,7 @@ export const MENUS: ReadonlyArray<{ id: MenuId; entradas: readonly Entrada[] }> 
       'simpleView',
       'separador',
       'toggleFullscreen',
+      'toggleZen',
       'zoomIn',
       'zoomOut',
       'zoomReset',

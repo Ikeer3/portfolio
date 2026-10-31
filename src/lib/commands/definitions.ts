@@ -24,6 +24,7 @@ export type CommandId =
   | 'copyEmail'
   | 'toggleSidebar'
   | 'toggleFullscreen'
+  | 'toggleZen'
   | 'zoomIn'
   | 'zoomOut'
   | 'zoomReset'
@@ -152,6 +153,14 @@ export const COMMANDS: Record<CommandId, CommandDef> = {
     run: alternarPantallaCompleta,
   },
   // «habilitado» limita cada uno a su rango: fuera de él el atajo no se intercepta
+  toggleZen: {
+    id: 'toggleZen',
+    disponible: true,
+    run: () => {
+      useViewStore.getState().toggleZen()
+      if (useViewStore.getState().zen) avisar(getUi().toasts.zenOn)
+    },
+  },
   zoomIn: {
     id: 'zoomIn',
     atajo: 'zoomIn',
