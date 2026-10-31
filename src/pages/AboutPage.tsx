@@ -22,8 +22,14 @@ export function AboutPage() {
           ))}
         </div>
 
-        <aside className="h-fit rounded border border-line border-l-accent bg-sidebar p-5 [border-left-width:3px]">
-          <h2 className="font-display text-lg font-semibold text-accent">
+        <aside
+          aria-labelledby="enfoque-actual"
+          className="h-fit rounded border border-line border-l-accent bg-sidebar p-5 [border-left-width:3px]"
+        >
+          <h2
+            id="enfoque-actual"
+            className="font-display text-lg font-semibold text-accent"
+          >
             {profile.enfoqueActual.titulo}
           </h2>
           <ul className="mt-3 flex list-disc flex-col gap-2 pl-5 text-[0.8125rem] text-fg">

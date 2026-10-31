@@ -11,7 +11,10 @@ export function Sidebar() {
     sidebarView === 'explorer' ? ui.sidebar.explorerTitle : ui.sidebar.searchTitle
 
   return (
-    <aside className="flex w-60 shrink-0 flex-col border-r border-line bg-sidebar">
+    <aside
+      aria-label={ui.sidebar.landmarkLabel}
+      className="flex w-60 shrink-0 flex-col border-r border-line bg-sidebar"
+    >
       <h2 className="px-4 py-2 text-xs font-semibold tracking-wider text-fg-muted">
         {titulo}
       </h2>

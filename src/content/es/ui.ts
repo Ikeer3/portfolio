@@ -49,6 +49,7 @@ export const uiEs: UiStrings = {
     settings: 'Ajustes',
   },
   sidebar: {
+    landmarkLabel: 'Barra lateral',
     explorerTitle: 'PORTFOLIO',
     searchTitle: 'BÚSQUEDA',
     assistantButton: "Iker's Assistant",

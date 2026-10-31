@@ -35,6 +35,7 @@ export interface UiStrings {
     settings: string
   }
   sidebar: {
+    landmarkLabel: string
     explorerTitle: string
     searchTitle: string
     assistantButton: string
