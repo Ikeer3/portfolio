@@ -86,8 +86,11 @@ Permite retomar el trabajo en una conversación nueva sin perder el hilo.
 - Pantalla completa con la Fullscreen API; el estado se sincroniza con el navegador (`useFullscreenSync`).
 - Excepciones de accesibilidad documentadas en el código: `Overlay` (clic en el fondo y teclado del diálogo) y las opciones de la paleta (patrón combobox).
 
-- Botones de ventana: el verde alterna la pantalla completa (`toggleFullscreen`); el rojo muestra, en el hueco a su derecha, un mensaje gracioso por pulsación (`ui.titleBar.closeJokes`, en orden y en bucle, desaparece a los 4,5 s); el amarillo (minimizar) sigue sin función.
+- Botones de ventana: el verde alterna la pantalla completa (`toggleFullscreen`); el rojo muestra, en el hueco a su derecha, un mensaje gracioso por pulsación (`ui.titleBar.closeJokes`, en orden y en bucle, desaparece a los 4,5 s); el amarillo activa el modo zen.
 - Atajos de zoom: Ctrl/Cmd + `+` (también `=`), `-` y `0`. Solo se interceptan mientras el zoom propio (70–150 %) puede moverse (`habilitado` en cada comando); en los límites actúa el zoom del navegador, para no quitar la ampliación necesaria por accesibilidad. Responden con un panel abierto.
+
+- Modo zen (`toggleZen`, estado `zen` en `src/store/view.ts`): oculta la barra de menús, la de actividad y la lateral sin tocar su estado guardado; se conservan la barra de título, las pestañas y la barra de estado. Se activa con el botón amarillo, Ver → Modo zen o la paleta; sale con el botón, el comando o Esc (si no hay un panel abierto, que usa Esc primero). El foco pasa al botón amarillo al cambiar de modo.
+- Las regiones `complementary` (barra lateral y «Enfoque actual») tienen nombre accesible.
 
 ## Pendientes
 
