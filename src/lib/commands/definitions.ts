@@ -4,7 +4,7 @@ import { GITHUB_REPO } from '@/config'
 import { useOverlayStore } from '@/store/overlays'
 import { useThemeStore } from '@/store/theme'
 import { useToastStore } from '@/store/toast'
-import { useViewStore } from '@/store/view'
+import { useViewStore, ZOOM_MAX, ZOOM_MIN } from '@/store/view'
 import { useWorkspaceStore } from '@/store/workspace'
 import { getTheme } from '@/themes'
 import type { ShortcutId } from '../shortcuts/definitions'
@@ -151,9 +151,28 @@ export const COMMANDS: Record<CommandId, CommandDef> = {
     rapida: true,
     run: alternarPantallaCompleta,
   },
-  zoomIn: { id: 'zoomIn', disponible: true, run: cambiarZoom('zoomIn') },
-  zoomOut: { id: 'zoomOut', disponible: true, run: cambiarZoom('zoomOut') },
-  zoomReset: { id: 'zoomReset', disponible: true, run: cambiarZoom('resetZoom') },
+  // «habilitado» limita cada uno a su rango: fuera de él el atajo no se intercepta
+  zoomIn: {
+    id: 'zoomIn',
+    atajo: 'zoomIn',
+    disponible: true,
+    habilitado: () => useViewStore.getState().zoom < ZOOM_MAX,
+    run: cambiarZoom('zoomIn'),
+  },
+  zoomOut: {
+    id: 'zoomOut',
+    atajo: 'zoomOut',
+    disponible: true,
+    habilitado: () => useViewStore.getState().zoom > ZOOM_MIN,
+    run: cambiarZoom('zoomOut'),
+  },
+  zoomReset: {
+    id: 'zoomReset',
+    atajo: 'zoomReset',
+    disponible: true,
+    habilitado: () => useViewStore.getState().zoom !== 100,
+    run: cambiarZoom('resetZoom'),
+  },
   changeTheme: {
     id: 'changeTheme',
     disponible: true,

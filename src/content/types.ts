@@ -1,6 +1,7 @@
 import type { FileId } from './files'
 import type { CommandId } from '@/lib/commands/definitions'
 import type { MenuId } from '@/lib/menus'
+import type { ShortcutId } from '@/lib/shortcuts/definitions'
 
 // Todos los textos de la interfaz. Cada idioma implementa esta misma forma,
 // así TypeScript avisa si falta alguna traducción.
@@ -61,10 +62,7 @@ export interface UiStrings {
     title: string
     description: string
     close: string
-    names: Record<
-      'palette' | 'sidebar' | 'terminal' | 'assistant' | 'close' | 'history',
-      string
-    >
+    names: Record<ShortcutId, string>
     terminalKeyNote: string
     soon: string
   }

@@ -1,8 +1,16 @@
 import { useEffect } from 'react'
 import { COMMAND_IDS, COMMANDS, runCommand } from '@/lib/commands/definitions'
 import { isMac } from '@/lib/platform'
-import { matchesShortcut, SHORTCUTS } from '@/lib/shortcuts/definitions'
+import { matchesShortcut, SHORTCUTS, type ShortcutId } from '@/lib/shortcuts/definitions'
 import { useOverlayStore } from '@/store/overlays'
+
+// Con un panel modal abierto solo responden la paleta y el zoom; el resto actuaría «por detrás»
+const CON_PANEL_ABIERTO: readonly ShortcutId[] = [
+  'palette',
+  'zoomIn',
+  'zoomOut',
+  'zoomReset',
+]
 
 // Escucha los atajos globales y lanza el comando asociado.
 // Solo se cancela la acción por defecto del navegador si el comando existe y se ejecuta:
@@ -17,9 +25,8 @@ export function useGlobalShortcuts(): void {
         if (!id) return
         const comando = COMMANDS[id]
         if (!comando.disponible || comando.habilitado?.() === false) return
-        // Con un panel modal abierto solo la paleta responde; el resto actuaría «por detrás»
         const hayPanel = useOverlayStore.getState().open !== null
-        if (hayPanel && atajo.id !== 'palette') return
+        if (hayPanel && !CON_PANEL_ABIERTO.includes(atajo.id)) return
         evento.preventDefault()
         void runCommand(id)
         return

@@ -74,10 +74,58 @@ describe('formatShortcut', () => {
   })
 })
 
+describe('atajos de zoom', () => {
+  const mas = getShortcut('zoomIn')
+  const menos = getShortcut('zoomOut')
+  const cero = getShortcut('zoomReset')
+
+  it('Ctrl+ + acerca, con la tecla + o con = (teclado inglés), con o sin Mayús', () => {
+    expect(matchesShortcut(evento({ key: '+', ctrlKey: true }), mas, false)).toBe(true)
+    expect(matchesShortcut(evento({ key: '=', ctrlKey: true }), mas, false)).toBe(true)
+    expect(
+      matchesShortcut(evento({ key: '+', ctrlKey: true, shiftKey: true }), mas, false),
+    ).toBe(true)
+  })
+
+  it('Ctrl+ - aleja y Ctrl+0 restablece', () => {
+    expect(matchesShortcut(evento({ key: '-', ctrlKey: true }), menos, false)).toBe(true)
+    expect(
+      matchesShortcut(evento({ key: '_', ctrlKey: true, shiftKey: true }), menos, false),
+    ).toBe(true)
+    expect(matchesShortcut(evento({ key: '0', ctrlKey: true }), cero, false)).toBe(true)
+  })
+
+  it('Mayús sí impide Ctrl+0, y Alt impide todos (AltGr en teclado español)', () => {
+    expect(
+      matchesShortcut(evento({ key: '0', ctrlKey: true, shiftKey: true }), cero, false),
+    ).toBe(false)
+    expect(
+      matchesShortcut(evento({ key: '+', ctrlKey: true, altKey: true }), mas, false),
+    ).toBe(false)
+  })
+
+  it('en Mac usan Cmd, y se escriben como Ctrl++, Ctrl+- y Ctrl+0', () => {
+    expect(matchesShortcut(evento({ key: '+', metaKey: true }), mas, true)).toBe(true)
+    expect(formatShortcut(mas, false)).toBe('Ctrl++')
+    expect(formatShortcut(menos, true)).toBe('⌘-')
+    expect(formatShortcut(cero, false)).toBe('Ctrl+0')
+  })
+})
+
 describe('lista de atajos', () => {
-  it('incluye los seis atajos del prompt y ninguno que el navegador no deje interceptar', () => {
+  it('incluye los atajos del prompt y los de zoom y ninguno que el navegador no deje interceptar', () => {
     expect(SHORTCUTS.map((atajo) => atajo.id).sort()).toEqual(
-      ['assistant', 'close', 'history', 'palette', 'sidebar', 'terminal'].sort(),
+      [
+        'assistant',
+        'close',
+        'history',
+        'palette',
+        'sidebar',
+        'terminal',
+        'zoomIn',
+        'zoomOut',
+        'zoomReset',
+      ].sort(),
     )
     for (const atajo of SHORTCUTS) {
       expect(atajo.display).not.toMatch(/F11/i)
