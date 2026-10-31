@@ -83,8 +83,11 @@ Permite retomar el trabajo en una conversación nueva sin perder el hilo.
 - Paneles superpuestos con `Overlay` (diálogo modal con foco atrapado, Escape y retorno del foco). Solo hay uno abierto a la vez (`src/store/overlays.ts`).
 - Zoom: escala el tamaño de letra base de la página (70–150 %); todo el diseño está en `rem` (no usar `px` para tamaños de texto).
 - Archivos recientes del menú Archivo: se guardan solo en memoria de la sesión (máximo cinco).
-- Pantalla completa con la Fullscreen API; el estado se sincroniza con el navegador (`useFullscreenSync`). El botón verde de la barra de título sigue sin función, pendiente de que Iker la decida.
+- Pantalla completa con la Fullscreen API; el estado se sincroniza con el navegador (`useFullscreenSync`).
 - Excepciones de accesibilidad documentadas en el código: `Overlay` (clic en el fondo y teclado del diálogo) y las opciones de la paleta (patrón combobox).
+
+- Botones de ventana: el verde alterna la pantalla completa (`toggleFullscreen`); el rojo muestra, en el hueco a su derecha, un mensaje gracioso por pulsación (`ui.titleBar.closeJokes`, en orden y en bucle, desaparece a los 4,5 s); el amarillo (minimizar) sigue sin función.
+- Atajos de zoom: Ctrl/Cmd + `+` (también `=`), `-` y `0`. Solo se interceptan mientras el zoom propio (70–150 %) puede moverse (`habilitado` en cada comando); en los límites actúa el zoom del navegador, para no quitar la ampliación necesaria por accesibilidad. Responden con un panel abierto.
 
 ## Pendientes
 
@@ -95,8 +98,6 @@ Permite retomar el trabajo en una conversación nueva sin perder el hilo.
 ## Scripts
 
 `npm run dev` · `npm run build` · `npm run lint` · `npm run format` · `npm test`
-
-- [PENDIENTE] Iker indicará más adelante qué hacen los botones Cerrar y Pantalla completa de la barra de título (ahora son botones no disponibles).
 
 ## Notas para la fase 6
 
