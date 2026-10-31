@@ -115,10 +115,12 @@ describe('popover de ajustes', () => {
 describe('aviso breve', () => {
   it('se anuncia en una región de estado y desaparece solo', async () => {
     render(<App />)
-    expect(screen.getByRole('status')).toBeEmptyDOMElement()
+    expect(screen.getByRole('status', { name: 'Avisos' })).toBeEmptyDOMElement()
     act(() => useToastStore.getState().show('Correo copiado al portapapeles'))
-    expect(screen.getByRole('status')).toHaveTextContent('Correo copiado al portapapeles')
+    expect(screen.getByRole('status', { name: 'Avisos' })).toHaveTextContent(
+      'Correo copiado al portapapeles',
+    )
     act(() => useToastStore.getState().clear())
-    expect(screen.getByRole('status')).toBeEmptyDOMElement()
+    expect(screen.getByRole('status', { name: 'Avisos' })).toBeEmptyDOMElement()
   })
 })

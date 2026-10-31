@@ -18,12 +18,12 @@ export function TitleBar() {
         aria-label={ui.titleBar.searchLabel}
         aria-haspopup="dialog"
         onClick={() => show('palette')}
-        className="mx-auto flex h-6 w-full max-w-md items-center justify-between gap-3 rounded border border-line bg-bg px-3 text-xs text-fg-muted hover:border-accent"
+        className="flex h-6 min-w-0 max-w-md flex-[2] basis-0 items-center justify-between gap-3 rounded border border-line bg-bg px-3 text-xs text-fg-muted hover:border-accent"
       >
         <span className="truncate">{PROJECT_NAME}</span>
         <kbd className="font-mono">{formatShortcut(getShortcut('palette'), isMac())}</kbd>
       </button>
-      <div aria-hidden="true" className="w-14 max-sm:hidden" />
+      <div aria-hidden="true" className="flex-1 basis-0 max-sm:hidden" />
     </div>
   )
 }

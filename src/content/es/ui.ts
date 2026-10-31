@@ -9,6 +9,19 @@ export const uiEs: UiStrings = {
     close: 'Cerrar',
     minimize: 'Minimizar',
     fullscreen: 'Pantalla completa',
+    exitFullscreen: 'Salir de pantalla completa',
+    closeJokes: [
+      'No puedes cerrar un portfolio.',
+      'Error 418: soy una tetera y no me cierro.',
+      'Cerrar no está en mi lista de tareas.',
+      'Ctrl+Z: intento de cierre deshecho.',
+      'while (true) { seguirViendo(); }',
+      'Aún no he terminado de impresionarte.',
+      'Esta ventana no se va a ningún sitio.',
+      '¿Cerrar sin ver mis proyectos? Imposible.',
+      'Prueba con el botón verde, que es más divertido.',
+      'Me han dicho que no, que me quede aquí.',
+    ],
   },
   menuBar: {
     label: 'Menús',
@@ -146,6 +159,7 @@ export const uiEs: UiStrings = {
     toggleSidebar: 'explorador panel lateral',
   },
   toasts: {
+    regionLabel: 'Avisos',
     emailCopied: 'Correo copiado al portapapeles',
     emailCopyFailed: (correo) => `No se pudo copiar. Mi correo es ${correo}`,
     themeChanged: (nombre) => `Tema: ${nombre}`,

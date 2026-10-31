@@ -14,6 +14,9 @@ export interface UiStrings {
     close: string
     minimize: string
     fullscreen: string
+    exitFullscreen: string
+    // Mensajes que aparecen junto a los botones al intentar cerrar el portfolio
+    closeJokes: readonly string[]
   }
   menuBar: {
     label: string
@@ -84,6 +87,7 @@ export interface UiStrings {
   // Palabras alternativas con las que también se encuentra cada comando en la paleta
   commandKeywords: Partial<Record<CommandId, string>>
   toasts: {
+    regionLabel: string
     emailCopied: string
     emailCopyFailed: (correo: string) => string
     themeChanged: (nombre: string) => string
