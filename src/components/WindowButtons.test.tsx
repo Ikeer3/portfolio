@@ -30,18 +30,13 @@ describe('colores y estructura', () => {
     ).toBeInTheDocument()
   })
 
-  it('solo minimizar sigue sin función', () => {
+  it('los tres botones tienen función', () => {
     render(<WindowButtons />)
-    expect(screen.getByRole('button', { name: 'Minimizar' })).toHaveAttribute(
-      'aria-disabled',
-      'true',
-    )
-    expect(screen.getByRole('button', { name: 'Cerrar' })).not.toHaveAttribute(
-      'aria-disabled',
-    )
-    expect(screen.getByRole('button', { name: 'Pantalla completa' })).not.toHaveAttribute(
-      'aria-disabled',
-    )
+    for (const nombre of ['Cerrar', 'Minimizar', 'Pantalla completa']) {
+      expect(screen.getByRole('button', { name: nombre })).not.toHaveAttribute(
+        'aria-disabled',
+      )
+    }
   })
 })
 

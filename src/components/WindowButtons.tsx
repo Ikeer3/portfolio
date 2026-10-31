@@ -28,16 +28,29 @@ const ORDEN: readonly BotonId[] = ['close', 'minimize', 'fullscreen']
 const DURACION_MENSAJE_MS = 4500
 
 // Botones de ventana y, a su derecha, el mensaje que deja el botón rojo. El verde alterna la
-// pantalla completa; el amarillo aún no tiene función. El icono aparece al pasar el cursor o
+// pantalla completa; el amarillo activa el modo zen. El icono aparece al pasar el cursor o
 // enfocar, como en un sistema de escritorio.
 export function WindowButtons() {
   const ui = useUi().titleBar
   const pantallaCompleta = useViewStore((estado) => estado.fullscreen)
+  const zen = useViewStore((estado) => estado.zen)
+  const minimizar = useRef<HTMLButtonElement>(null)
   const [mensaje, setMensaje] = useState('')
   const siguiente = useRef(0)
   const temporizador = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
 
   useEffect(() => () => clearTimeout(temporizador.current), [])
+
+  // Al entrar o salir del modo zen desde un menú que desaparece, el foco se perdería:
+  // se lleva al botón amarillo, que es el que permite volver
+  const primeraVez = useRef(true)
+  useEffect(() => {
+    if (primeraVez.current) {
+      primeraVez.current = false
+      return
+    }
+    if (document.activeElement === document.body) minimizar.current?.focus()
+  }, [zen])
 
   // Cada pulsación muestra el siguiente mensaje, en orden y dando la vuelta
   const intentarCerrar = () => {
@@ -50,6 +63,7 @@ export function WindowButtons() {
 
   const acciones: Partial<Record<BotonId, () => void>> = {
     close: intentarCerrar,
+    minimize: () => void runCommand('toggleZen'),
     fullscreen: () => void runCommand('toggleFullscreen'),
   }
 
@@ -59,7 +73,11 @@ export function WindowButtons() {
         {ORDEN.map((id) => {
           const accion = acciones[id]
           const etiqueta =
-            id === 'fullscreen' && pantallaCompleta ? ui.exitFullscreen : ui[id]
+            id === 'fullscreen' && pantallaCompleta
+              ? ui.exitFullscreen
+              : id === 'minimize' && zen
+                ? ui.restore
+                : ui[id]
           return (
             <button
               key={id}
@@ -67,7 +85,14 @@ export function WindowButtons() {
               aria-label={etiqueta}
               title={etiqueta}
               aria-disabled={accion ? undefined : true}
-              aria-pressed={id === 'fullscreen' ? pantallaCompleta : undefined}
+              aria-pressed={
+                id === 'fullscreen'
+                  ? pantallaCompleta
+                  : id === 'minimize'
+                    ? zen
+                    : undefined
+              }
+              ref={id === 'minimize' ? minimizar : undefined}
               onClick={accion}
               style={{ backgroundColor: COLORES[id] }}
               className="relative grid size-3 place-items-center rounded-full text-black/60 before:absolute before:-inset-1 before:content-['']"
