@@ -8,7 +8,7 @@ const ORDEN: readonly MilestoneKind[] = ['formacion', 'experiencia', 'colaboraci
 function MilestoneItem({ hito }: { hito: Milestone }) {
   const { experience } = useContent()
   return (
-    <li className="relative pb-8 pl-6 last:pb-0">
+    <li id={`hito-${hito.id}`} className="relative pb-8 pl-6 last:pb-0">
       <span
         aria-hidden="true"
         className="absolute top-1.5 -left-[5px] size-2.5 rounded-full border-2 border-accent bg-bg"
@@ -63,7 +63,7 @@ export function ExperiencePage() {
         </h2>
         <ul className="mt-4 grid gap-4 sm:grid-cols-2">
           {experience.certificaciones.map((certificacion) => (
-            <li key={certificacion.id}>
+            <li key={certificacion.id} id={`certificacion-${certificacion.id}`}>
               {/* Toda la tarjeta es un botón: abre el visor del certificado en una pestaña */}
               <button
                 type="button"

@@ -135,9 +135,15 @@ export function ContactPage() {
   return (
     <div className="flex max-w-5xl flex-col gap-8">
       <PageHeader id="contact" />
-      <p className="text-fg-muted">{ui.intro}</p>
+      <p id="contacto-intro" className="text-fg-muted">
+        {ui.intro}
+      </p>
 
-      <ul aria-label={ui.cardsLabel} className="grid gap-4 sm:grid-cols-2">
+      <ul
+        id="contacto-enlaces"
+        aria-label={ui.cardsLabel}
+        className="grid gap-4 sm:grid-cols-2"
+      >
         {links.map((enlace) => (
           <li key={enlace.id}>
             <SmartLink
@@ -155,7 +161,11 @@ export function ContactPage() {
         ))}
       </ul>
 
-      <section aria-labelledby="formulario" className="flex max-w-xl flex-col gap-4">
+      <section
+        id="contacto-formulario"
+        aria-labelledby="formulario"
+        className="flex max-w-xl flex-col gap-4"
+      >
         <h2 id="formulario" className="font-display text-title">
           {ui.formTitle}
         </h2>

@@ -13,7 +13,9 @@ export function PageHeader({ id, children }: { id: FileId; children?: ReactNode 
       <p className="text-comment">
         {formatComment(getFile(id).comentario, ui.fileComments[id])}
       </p>
-      <h1 className="mt-4 font-display text-display">{children ?? ui.pageTitles[id]}</h1>
+      <h1 id={`${id}-titulo`} className="mt-4 font-display text-display">
+        {children ?? ui.pageTitles[id]}
+      </h1>
     </header>
   )
 }

@@ -29,7 +29,7 @@ export function HomePage() {
         {profile.nombre} <span className="text-surname">{profile.apellido}</span>
       </PageHeader>
 
-      <ul aria-label={ui.rolesLabel} className="flex flex-wrap gap-2">
+      <ul id="home-roles" aria-label={ui.rolesLabel} className="flex flex-wrap gap-2">
         {profile.roles.map((rol) => (
           <li key={rol}>
             <Chip>{rol}</Chip>
@@ -38,11 +38,12 @@ export function HomePage() {
       </ul>
 
       <TypingText
+        id="home-eslogan"
         frases={profile.eslogans}
         className="min-h-[3.5em] text-xl text-fg sm:min-h-[1.75em]"
       />
 
-      <p className="max-w-2xl text-fg-muted">
+      <p id="home-intro" className="max-w-2xl text-fg-muted">
         <RichTextView texto={profile.introduccion} />
       </p>
 
@@ -59,7 +60,7 @@ export function HomePage() {
         ))}
       </div>
 
-      <div role="group" aria-label={ui.statsLabel}>
+      <div id="home-estadisticas" role="group" aria-label={ui.statsLabel}>
         <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           {profile.estadisticas.map((dato) => (
             <div
@@ -73,7 +74,7 @@ export function HomePage() {
         </dl>
       </div>
 
-      <ul aria-label={ui.linksLabel} className="flex flex-wrap gap-3">
+      <ul id="home-enlaces" aria-label={ui.linksLabel} className="flex flex-wrap gap-3">
         {links.map((enlace) => (
           <li key={enlace.id}>
             <SmartLink

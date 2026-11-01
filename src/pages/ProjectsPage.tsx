@@ -12,6 +12,7 @@ function ProjectCard({ proyecto }: { proyecto: Project }) {
 
   return (
     <article
+      id={`proyecto-${proyecto.id}`}
       aria-labelledby={idTitulo}
       className="flex flex-col gap-4 rounded-md border border-line bg-sidebar p-5"
     >

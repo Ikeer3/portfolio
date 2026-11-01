@@ -15,14 +15,15 @@ export function AboutPage() {
 
       <div className="grid gap-8 md:grid-cols-[1fr_18rem]">
         <div className="flex flex-col gap-4">
-          {profile.presentacion.map((parrafo) => (
-            <p key={parrafo} className="text-fg">
+          {profile.presentacion.map((parrafo, i) => (
+            <p key={parrafo} id={`about-presentacion-${i}`} className="text-fg">
               {parrafo}
             </p>
           ))}
         </div>
 
         <aside
+          id="about-enfoque"
           aria-labelledby="enfoque-actual"
           className="h-fit rounded border border-line border-l-accent bg-sidebar p-5 [border-left-width:3px]"
         >
@@ -41,7 +42,11 @@ export function AboutPage() {
       </div>
 
       {dam && (
-        <section aria-labelledby="formacion-actual" className="flex flex-col gap-2">
+        <section
+          id="about-formacion"
+          aria-labelledby="formacion-actual"
+          className="flex flex-col gap-2"
+        >
           <h2 id="formacion-actual" className="font-display text-title">
             {ui.educationTitle}
           </h2>

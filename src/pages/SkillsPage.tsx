@@ -9,6 +9,7 @@ function CategoryCard({ categoria }: { categoria: SkillCategory }) {
   const idTitulo = `categoria-${categoria.id}`
   return (
     <section
+      id={`habilidades-${categoria.id}`}
       aria-labelledby={idTitulo}
       className="rounded-md border border-line bg-sidebar p-5"
     >
