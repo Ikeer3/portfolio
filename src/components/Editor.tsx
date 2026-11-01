@@ -1,9 +1,11 @@
+import { useRef } from 'react'
 import { useUi } from '@/content'
 import { isCertificateTab, isPreviewTab, type TabId } from '@/content/files'
 import { PAGES } from '@/pages'
 import { CertificateViewer } from '@/pages/CertificateViewer'
 import { PreviewTab } from '@/pages/PreviewTab'
 import { useWorkspaceStore } from '@/store/workspace'
+import { useScrollToTarget } from '@/hooks/useScrollToTarget'
 import { panelId, tabId } from './TabBar'
 
 // Página de un archivo o marco de navegador, según el tipo de pestaña
@@ -17,6 +19,8 @@ function Contenido({ id }: { id: TabId }) {
 export function Editor() {
   const ui = useUi()
   const activeId = useWorkspaceStore((estado) => estado.activeId)
+  const panel = useRef<HTMLElement>(null)
+  useScrollToTarget(panel, activeId)
 
   if (!activeId) {
     return (
@@ -35,6 +39,7 @@ export function Editor() {
     // Las vistas previas no llevan relleno ni scroll propio: el marco ocupa toda el área.
     <main
       key={activeId}
+      ref={panel}
       role="tabpanel"
       id={panelId(activeId)}
       aria-labelledby={tabId(activeId)}

@@ -84,3 +84,11 @@ body {
     display: none;
   }
 }
+
+/* Elemento al que acaba de llevar la búsqueda: contorno y fondo suaves, sin animación */
+[data-resultado] {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--accent) 12%, transparent);
+}
