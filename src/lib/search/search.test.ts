@@ -88,6 +88,42 @@ describe('buscador', () => {
   })
 })
 
+describe('búsqueda por nombre de sección', () => {
+  const indice: SearchEntry[] = [
+    { ...entrada('skills', 'Java — Uso a diario'), seccion: 'Lenguajes' },
+    { ...entrada('skills', 'MySQL — Uso a diario'), seccion: 'Bases de datos' },
+  ]
+
+  it('buscar el nombre de una categoría trae sus elementos', () => {
+    const respuesta = search(indice, 'lenguajes')
+    expect(respuesta.total).toBe(1)
+    expect(respuesta.grupos[0]!.hits[0]!.entrada.texto).toBe('Java — Uso a diario')
+  })
+
+  it('resalta la coincidencia en la etiqueta de sección y no en el fragmento', () => {
+    const [hit] = search(indice, 'bases datos').grupos[0]!.hits
+    expect(resaltado(hit!.seccionPartes!)).toEqual(['Bases', 'datos'])
+    expect(resaltado(hit!.partes)).toEqual([])
+  })
+
+  it('combina palabras del fragmento y de la sección', () => {
+    const respuesta = search(indice, 'mysql datos')
+    expect(respuesta.total).toBe(1)
+    expect(resaltado(respuesta.grupos[0]!.hits[0]!.partes)).toEqual(['MySQL'])
+  })
+
+  it('sin coincidencia en la sección, no hay etiqueta resaltada', () => {
+    const [hit] = search(indice, 'java').grupos[0]!.hits
+    expect(hit!.seccionPartes).toBeNull()
+  })
+
+  it('con el contenido real, «formación» encuentra los hitos del grupo Formación', () => {
+    const real = buildSearchIndex(getContent(), getUi())
+    const respuesta = search(real, 'formacion')
+    expect(respuesta.grupos.some((g) => g.fileId === 'experience')).toBe(true)
+  })
+})
+
 describe('fragmentos', () => {
   const palabras = Array.from({ length: 40 }, (_, i) => `palabra${i}`)
   const largo = palabras.join(' ')

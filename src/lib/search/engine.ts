@@ -1,5 +1,5 @@
 import { FILES, type FileId } from '@/content/files'
-import { normalize, normalizeWithMap } from '../text'
+import { normalize, normalizeWithMap, type TextoNormalizado } from '../text'
 import type { SearchEntry } from './index'
 
 export const MIN_QUERY_LENGTH = 2
@@ -14,6 +14,8 @@ export interface SearchHit {
   entrada: SearchEntry
   puntos: number
   partes: Parte[]
+  // Etiqueta de sección con sus coincidencias resaltadas (también se busca en ella)
+  seccionPartes: Parte[] | null
 }
 
 export interface SearchGroup {
@@ -83,6 +85,25 @@ export function buildSnippet(texto: string, rangos: Rango[]): Parte[] {
   return partes
 }
 
+// Anota en `rangos` cada aparición de la palabra y devuelve su puntuación (0 = no aparece):
+// más alta si la primera aparición empieza una palabra que si cae a mitad de otra
+function buscarPalabra(
+  { norm, inicios, finales }: TextoNormalizado,
+  palabra: string,
+  rangos: Rango[],
+): number {
+  let posicion = norm.indexOf(palabra)
+  if (posicion === -1) return 0
+  const principioDePalabra = posicion === 0 || !ES_LETRA.test(norm[posicion - 1] ?? '')
+  while (posicion !== -1) {
+    const inicio = inicios[posicion]
+    const fin = finales[posicion + palabra.length - 1]
+    if (inicio !== undefined && fin !== undefined) rangos.push({ inicio, fin })
+    posicion = norm.indexOf(palabra, posicion + palabra.length)
+  }
+  return principioDePalabra ? 3 : 1
+}
+
 // Busca todas las palabras de la consulta (sin distinguir mayúsculas ni tildes) en cada
 // fragmento del índice. Resultados agrupados por archivo, en el orden del explorador.
 export function search(indice: readonly SearchEntry[], consulta: string): SearchResponse {
@@ -93,34 +114,33 @@ export function search(indice: readonly SearchEntry[], consulta: string): Search
 
   const porArchivo = new Map<FileId, SearchHit[]>()
   for (const entrada of indice) {
-    const { norm, inicios, finales } = normalizeWithMap(entrada.texto)
-    const rangos: Rango[] = []
+    const texto = normalizeWithMap(entrada.texto)
+    const seccion = entrada.seccion ? normalizeWithMap(entrada.seccion) : null
+    const rangosTexto: Rango[] = []
+    const rangosSeccion: Rango[] = []
     let puntos = 0
     let coincide = true
 
     for (const palabra of palabras) {
-      let posicion = norm.indexOf(palabra)
-      if (posicion === -1) {
+      // Cada palabra debe aparecer en el fragmento o en el nombre de su sección
+      const enTexto = buscarPalabra(texto, palabra, rangosTexto)
+      const enSeccion = seccion ? buscarPalabra(seccion, palabra, rangosSeccion) : 0
+      if (enTexto === 0 && enSeccion === 0) {
         coincide = false
         break
       }
-      // Mejor puntuación si la coincidencia empieza una palabra que si cae a mitad de otra
-      const principioDePalabra =
-        posicion === 0 || !ES_LETRA.test(norm[posicion - 1] ?? '')
-      puntos += principioDePalabra ? 3 : 1
-      while (posicion !== -1) {
-        const inicio = inicios[posicion]
-        const fin = finales[posicion + palabra.length - 1]
-        if (inicio !== undefined && fin !== undefined) rangos.push({ inicio, fin })
-        posicion = norm.indexOf(palabra, posicion + palabra.length)
-      }
+      puntos += Math.max(enTexto, enSeccion)
     }
     if (!coincide) continue
 
     const hit: SearchHit = {
       entrada,
       puntos,
-      partes: buildSnippet(entrada.texto, fusionar(rangos)),
+      partes: buildSnippet(entrada.texto, fusionar(rangosTexto)),
+      seccionPartes:
+        entrada.seccion && rangosSeccion.length > 0
+          ? buildSnippet(entrada.seccion, fusionar(rangosSeccion))
+          : null,
     }
     porArchivo.set(entrada.fileId, [...(porArchivo.get(entrada.fileId) ?? []), hit])
   }
