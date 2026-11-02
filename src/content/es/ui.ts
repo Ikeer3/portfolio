@@ -69,6 +69,20 @@ export const uiEs: UiStrings = {
     language: 'Idioma: español',
     previewLanguage: 'Vista previa',
   },
+  search: {
+    label: 'Buscar en el portfolio',
+    placeholder: 'Buscar',
+    clear: 'Borrar búsqueda',
+    minChars: 'Escribe al menos 2 letras para buscar',
+    summary: (total, archivos) =>
+      `${total === 1 ? '1 resultado' : `${total} resultados`} en ${
+        archivos === 1 ? '1 archivo' : `${archivos} archivos`
+      }`,
+    none: (consulta) => `Sin resultados para «${consulta}»`,
+    resultsLabel: 'Resultados de la búsqueda',
+    showMore: (cantidad) => `Mostrar ${cantidad} más`,
+    showLess: 'Mostrar menos',
+  },
   palette: {
     title: 'Paleta de comandos',
     placeholder: 'Escribe un comando o el nombre de un archivo…',

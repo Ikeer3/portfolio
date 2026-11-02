@@ -2,6 +2,7 @@ import { getContent, getUi } from '@/content'
 import { CV_FILE } from '@/content/files'
 import { GITHUB_REPO } from '@/config'
 import { useOverlayStore } from '@/store/overlays'
+import { useSearchStore } from '@/store/search'
 import { useThemeStore } from '@/store/theme'
 import { useToastStore } from '@/store/toast'
 import { useViewStore, ZOOM_MAX, ZOOM_MIN } from '@/store/view'
@@ -135,7 +136,10 @@ export const COMMANDS: Record<CommandId, CommandDef> = {
   searchPortfolio: {
     id: 'searchPortfolio',
     disponible: true,
-    run: () => workspace().revealSidebarView('search'),
+    run: () => {
+      workspace().revealSidebarView('search')
+      useSearchStore.getState().pedirFoco()
+    },
   },
   copyEmail: { id: 'copyEmail', disponible: true, rapida: true, run: copiarCorreo },
   toggleSidebar: {

@@ -52,6 +52,17 @@ export interface UiStrings {
     language: string
     previewLanguage: string
   }
+  search: {
+    label: string
+    placeholder: string
+    clear: string
+    minChars: string
+    summary: (total: number, archivos: number) => string
+    none: (consulta: string) => string
+    resultsLabel: string
+    showMore: (cantidad: number) => string
+    showLess: string
+  }
   palette: {
     title: string
     placeholder: string

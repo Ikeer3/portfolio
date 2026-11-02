@@ -2,6 +2,7 @@ import { useUi } from '@/content'
 import { DEFAULT_BRANCH } from '@/config'
 import { useWorkspaceStore } from '@/store/workspace'
 import { FileTree } from './FileTree'
+import { SearchPanel } from './SearchPanel'
 import { Icon } from './Icon'
 
 export function Sidebar() {
@@ -19,11 +20,7 @@ export function Sidebar() {
         {titulo}
       </h2>
       <div className="min-h-0 flex-1 overflow-y-auto">
-        {sidebarView === 'explorer' ? (
-          <FileTree />
-        ) : (
-          <p className="px-4 text-[0.8125rem] text-fg-muted">{ui.soon}</p>
-        )}
+        {sidebarView === 'explorer' ? <FileTree /> : <SearchPanel />}
       </div>
       <div className="flex flex-col gap-1 border-t border-line p-2 text-[0.8125rem]">
         <button

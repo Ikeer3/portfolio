@@ -12,10 +12,13 @@ export interface SearchTarget {
 interface SearchState {
   consulta: string
   objetivo: SearchTarget | null
+  // Sube cada vez que algo (por ejemplo, el menú Editar) pide llevar el foco al campo de búsqueda
+  focoNonce: number
   setConsulta: (consulta: string) => void
   limpiar: () => void
   ir: (fileId: FileId, ancla: string) => void
   consumirObjetivo: () => void
+  pedirFoco: () => void
 }
 
 let contador = 0
@@ -24,8 +27,10 @@ let contador = 0
 export const useSearchStore = create<SearchState>((set) => ({
   consulta: '',
   objetivo: null,
+  focoNonce: 0,
   setConsulta: (consulta) => set({ consulta }),
   limpiar: () => set({ consulta: '' }),
   ir: (fileId, ancla) => set({ objetivo: { fileId, ancla, nonce: ++contador } }),
   consumirObjetivo: () => set({ objetivo: null }),
+  pedirFoco: () => set((estado) => ({ focoNonce: estado.focoNonce + 1 })),
 }))
