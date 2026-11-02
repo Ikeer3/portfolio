@@ -5,8 +5,8 @@ Permite retomar el trabajo en una conversación nueva sin perder el hilo.
 
 ## Estado actual
 
-- **Fase actual:** 6 · Búsqueda real (pendiente de empezar)
-- **Fases completadas:** 1, 2, 3, 4, 5
+- **Fase actual:** 7 · Source control con la API de GitHub (pendiente de empezar)
+- **Fases completadas:** 1, 2, 3, 4, 5, 6
 - **Producción:** https://portfolio-iker-santos.vercel.app
 - **Repositorio:** https://github.com/Ikeer3/portfolio
 
@@ -92,6 +92,12 @@ Permite retomar el trabajo en una conversación nueva sin perder el hilo.
 - Modo zen (`toggleZen`, estado `zen` en `src/store/view.ts`): oculta la barra de menús, la de actividad y la lateral sin tocar su estado guardado; se conservan la barra de título, las pestañas y la barra de estado. Se activa con el botón amarillo, Ver → Modo zen o la paleta; sale con el botón, el comando o Esc (si no hay un panel abierto, que usa Esc primero). El foco pasa al botón amarillo al cambiar de modo.
 - Las regiones `complementary` (barra lateral y «Enfoque actual») tienen nombre accesible.
 
+- Búsqueda (fase 6): `src/lib/search/index.ts` construye el índice desde los DATOS de contenido (no el DOM) y `src/lib/search/engine.ts` busca (todas las palabras, sin mayúsculas ni tildes, también en el nombre de la sección) y devuelve fragmentos con rangos resaltados exactos sobre el texto original (`normalizeWithMap` en `src/lib/text.ts`). Resultados agrupados por archivo en el orden del explorador, cinco por archivo y «Mostrar más».
+- Cada fragmento indexado lleva un `ancla` (id de un elemento de su página). Una prueba (`anchors.test.tsx`) comprueba que todas existen y no se repiten: **al añadir contenido nuevo al índice hay que poner su id en la página**.
+- Elegir un resultado abre la pestaña, desplaza al elemento (centrado), lo resalta ~2,6 s (`[data-resultado]`) y le da el foco (`useScrollToTarget`). Con «reducir movimiento» el desplazamiento no es suave.
+- Panel (`SearchPanel`): retardo de 200 ms, mínimo 2 letras, Esc limpia, flecha abajo entra en los resultados. La búsqueda se conserva durante la sesión. Editar → «Buscar en el portfolio» lleva el foco al campo.
+- Al construir el índice por idioma (fase 11) habrá que reconstruirlo al cambiar de idioma (ahora se crea una vez con `getContent()` y `getUi()`).
+
 ## Pendientes
 
 - [PENDIENTE] Confirmar el estado actual del pull request nº 237 de WordPress/blueprints (no se ha podido verificar; la descripción no afirma su estado).
@@ -102,8 +108,9 @@ Permite retomar el trabajo en una conversación nueva sin perder el hilo.
 
 `npm run dev` · `npm run build` · `npm run lint` · `npm run format` · `npm test`
 
-## Notas para la fase 6
+## Notas para la fase 7
 
-- La búsqueda de la barra lateral sigue mostrando «Próximamente»; el comando «Buscar en el portfolio» ya la abre. `src/lib/text.ts` (`normalize`) y `scoreMatch` de `src/lib/palette.ts` se pueden reutilizar.
-- Móvil (fase 13): la barra de menús no admite desbordamiento horizontal (los desplegables lo recortarían); hará falta el menú hamburguesa. La barra lateral ocupa 240 px fijos.
-- Comprobar a mano en navegadores reales: Ctrl+P (sin diálogo de impresión), Ctrl+B (sin barra de marcadores en Firefox) y Ctrl+K, además del acento grave. Las pruebas automáticas no pueden verificar esto.
+- Source control (icono de rama de la barra de actividad y botón «Source control» de la barra lateral) sigue como «Próximamente». `VITE_GITHUB_REPO` ya se lee en `src/config.ts` (`GITHUB_REPO`, por defecto `Ikeer3/portfolio`); la API pública de GitHub exige que el repositorio sea público.
+- La caché de la API debe ser sencilla y tolerar fallos (límite de peticiones sin autenticar: 60 por hora y por IP): datos de respaldo si falla.
+- Móvil (fase 13): la barra de menús no admite desbordamiento horizontal; hará falta el menú hamburguesa. La barra lateral ocupa 240 px fijos.
+- Comprobar a mano en navegadores reales: Ctrl+P (sin diálogo de impresión), Ctrl+B (sin marcadores en Firefox), Ctrl+K y el acento grave.
