@@ -1,12 +1,12 @@
-import { useCallback, useEffect, useRef, type FocusEvent, type RefObject } from 'react'
+import type { RefObject } from 'react'
 import { useUi } from '@/content'
-import { useDismiss } from '@/hooks/useDismiss'
 import { COMMAND_IDS, COMMANDS, runCommand } from '@/lib/commands/definitions'
 import { commandView } from '@/lib/commands/view'
 import { isMac } from '@/lib/platform'
 import { useOverlayStore } from '@/store/overlays'
 import { useThemeStore } from '@/store/theme'
 import { THEMES } from '@/themes'
+import { AnchoredPopover } from './AnchoredPopover'
 import { ShortcutsList } from './ShortcutsDialog'
 import { ThemeSwatch } from './ThemeSwatch'
 
@@ -14,7 +14,6 @@ const RAPIDAS = COMMAND_IDS.filter((id) => COMMANDS[id].rapida)
 
 interface SettingsPopoverProps {
   alCerrar: () => void // devuelve el foco al engranaje
-  // Elemento que contiene el engranaje y el panel: pulsar el engranaje no cuenta como «fuera»
   ancla: RefObject<HTMLElement | null>
 }
 
@@ -23,25 +22,7 @@ export function SettingsPopover({ alCerrar, ancla }: SettingsPopoverProps) {
   const ui = useUi()
   const { themeId, setTheme } = useThemeStore()
   const hide = useOverlayStore((estado) => estado.hide)
-  const panel = useRef<HTMLDivElement>(null)
   const mac = isMac()
-
-  const cerrar = useCallback(() => {
-    hide()
-    alCerrar()
-  }, [hide, alCerrar])
-  useDismiss(ancla, true, cerrar)
-
-  useEffect(() => {
-    panel.current?.querySelector<HTMLElement>('button')?.focus()
-  }, [])
-
-  // Si el foco sale del panel (Tab hacia fuera), se cierra
-  const alPerderFoco = (evento: FocusEvent<HTMLDivElement>) => {
-    const destino = evento.relatedTarget as Node | null
-    // El foco que pasa al engranaje no cuenta como salir: el clic ya se ocupa de cerrar
-    if (destino && !ancla.current?.contains(destino)) hide()
-  }
 
   const ejecutar = (id: (typeof RAPIDAS)[number]) => {
     hide()
@@ -50,26 +31,13 @@ export function SettingsPopover({ alCerrar, ancla }: SettingsPopoverProps) {
   }
 
   return (
-    <div
-      ref={panel}
-      role="dialog"
-      aria-label={ui.settings.title}
-      onBlur={alPerderFoco}
-      className="absolute bottom-0 left-full z-40 ml-1 flex max-h-[80vh] w-80 flex-col overflow-y-auto rounded-md border border-line bg-sidebar text-fg shadow-2xl"
+    <AnchoredPopover
+      titulo={ui.settings.title}
+      etiquetaCerrar={ui.settings.close}
+      ancla={ancla}
+      alCerrar={alCerrar}
+      alineacion="abajo"
     >
-      <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
-        <h2 className="text-xs font-semibold tracking-wider text-fg-muted uppercase">
-          {ui.settings.title}
-        </h2>
-        <button
-          type="button"
-          onClick={cerrar}
-          className="rounded px-2 py-0.5 text-[0.8125rem] hover:bg-hover"
-        >
-          {ui.settings.close}
-        </button>
-      </div>
-
       <section aria-labelledby="ajustes-temas" className="border-b border-line px-4 py-3">
         <h3 id="ajustes-temas" className="mb-2 text-xs font-semibold text-fg-muted">
           {ui.settings.themes}
@@ -131,6 +99,6 @@ export function SettingsPopover({ alCerrar, ancla }: SettingsPopoverProps) {
         </h3>
         <ShortcutsList />
       </section>
-    </div>
+    </AnchoredPopover>
   )
 }
