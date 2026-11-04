@@ -6,7 +6,7 @@ const DIAS_RECIENTES = 30
 const POR_PAGINA = 100 // máximo de la API
 const TIMEOUT_MS = 8000
 
-type FetchFn = (entrada: string, init?: RequestInit) => Promise<Response>
+export type FetchFn = (entrada: string, init?: RequestInit) => Promise<Response>
 
 interface Opciones {
   fetchFn?: FetchFn
