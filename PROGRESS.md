@@ -5,8 +5,8 @@ Permite retomar el trabajo en una conversación nueva sin perder el hilo.
 
 ## Estado actual
 
-- **Fase actual:** 7 · Source control con la API de GitHub (pendiente de empezar)
-- **Fases completadas:** 1, 2, 3, 4, 5, 6
+- **Fase actual:** 8 · Terminal y comandos (pendiente de empezar)
+- **Fases completadas:** 1, 2, 3, 4, 5, 6, 7
 - **Producción:** https://portfolio-iker-santos.vercel.app
 - **Repositorio:** https://github.com/Ikeer3/portfolio
 
@@ -98,6 +98,12 @@ Permite retomar el trabajo en una conversación nueva sin perder el hilo.
 - Panel (`SearchPanel`): retardo de 200 ms, mínimo 2 letras, Esc limpia, flecha abajo entra en los resultados. La búsqueda se conserva durante la sesión. Editar → «Buscar en el portfolio» lleva el foco al campo.
 - Al construir el índice por idioma (fase 11) habrá que reconstruirlo al cambiar de idioma (ahora se crea una vez con `getContent()` y `getUi()`).
 
+- Source control (fase 7): el icono de la rama de la barra de actividad abre un popover (`SourceControlPopover`, sobre `AnchoredPopover`) con la rama, el último commit con fecha relativa, los commits de los últimos 30 días y «Ver en GitHub». También se abre con Ver → «Control de código fuente» y desde la paleta (`git`, `commits`...). En modo zen el comando sale del zen primero.
+- Datos (`src/lib/github/`): `repo.ts` valida `VITE_GITHUB_REPO` (`usuario/repositorio`), `api.ts` llama a la API pública con 2 peticiones en paralelo y errores tipados (`rate-limit`, `not-found`, `network`, `invalid`), `cache.ts` guarda 10 minutos en `sessionStorage`, `activity.ts` orquesta (configuración → caché → API → respaldo) y NUNCA lanza errores. Los datos se piden al abrir el panel, no al arrancar la web.
+- El respaldo (`fallback.ts`) es una instantánea estática (2-nov-2026, `main`, 100+ commits): **conviene actualizarla de vez en cuando**. Se indica siempre como «de respaldo» y los fallos no se guardan en la caché. El límite sin autenticar es de 60 peticiones por hora y por IP (cada apertura sin caché gasta 2).
+- `AnchoredPopover` es la base común de los paneles flotantes de la barra de actividad (Ajustes y Source control).
+- `.env.example` documenta `VITE_GITHUB_REPO`; también conviene definirla en Vercel (ya figura `Ikeer3/portfolio`).
+
 ## Pendientes
 
 - [PENDIENTE] Confirmar el estado actual del pull request nº 237 de WordPress/blueprints (no se ha podido verificar; la descripción no afirma su estado).
@@ -108,9 +114,9 @@ Permite retomar el trabajo en una conversación nueva sin perder el hilo.
 
 `npm run dev` · `npm run build` · `npm run lint` · `npm run format` · `npm test`
 
-## Notas para la fase 7
+## Notas para la fase 8
 
-- Source control (icono de rama de la barra de actividad y botón «Source control» de la barra lateral) sigue como «Próximamente». `VITE_GITHUB_REPO` ya se lee en `src/config.ts` (`GITHUB_REPO`, por defecto `Ikeer3/portfolio`); la API pública de GitHub exige que el repositorio sea público.
-- La caché de la API debe ser sencilla y tolerar fallos (límite de peticiones sin autenticar: 60 por hora y por IP): datos de respaldo si falla.
+- Los comandos `toggleTerminal`, `newTerminal` y `clearTerminal` ya están registrados en `src/lib/commands/definitions.ts` con `disponible: false`; al implementar la terminal basta con poner `disponible: true` y conectar su `run`. Los atajos `Ctrl+`` (tecla de º en teclado español) e historial con flechas ya están definidos en `src/lib/shortcuts/definitions.ts`.
+- El panel inferior (terminal) se alterna con ese atajo, el menú Ver/Terminal y la paleta.
 - Móvil (fase 13): la barra de menús no admite desbordamiento horizontal; hará falta el menú hamburguesa. La barra lateral ocupa 240 px fijos.
 - Comprobar a mano en navegadores reales: Ctrl+P (sin diálogo de impresión), Ctrl+B (sin marcadores en Firefox), Ctrl+K y el acento grave.
