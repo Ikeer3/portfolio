@@ -2,6 +2,7 @@ import type { FileId } from './files'
 import type { CommandId } from '@/lib/commands/definitions'
 import type { MenuId } from '@/lib/menus'
 import type { ShortcutId } from '@/lib/shortcuts/definitions'
+import type { CausaFallo } from '@/lib/github/types'
 
 // Todos los textos de la interfaz. Cada idioma implementa esta misma forma,
 // así TypeScript avisa si falta alguna traducción.
@@ -51,6 +52,20 @@ export interface UiStrings {
     themePickerTitle: string
     language: string
     previewLanguage: string
+  }
+  sourceControl: {
+    title: string
+    close: string
+    loading: string
+    branch: string
+    lastCommit: string
+    recentCommits: string
+    recentValue: (cantidad: number, limitado: boolean) => string
+    justNow: string
+    viewOnGithub: string
+    retry: string
+    origin: { github: string; cache: string; fallback: (fecha: string) => string }
+    failures: Record<CausaFallo, string>
   }
   search: {
     label: string

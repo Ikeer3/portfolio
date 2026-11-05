@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 
-export type OverlayId = 'palette' | 'shortcuts' | 'about' | 'settings'
+export type OverlayId = 'palette' | 'shortcuts' | 'about' | 'settings' | 'sourceControl'
 
 interface OverlayState {
   open: OverlayId | null

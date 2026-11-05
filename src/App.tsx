@@ -21,12 +21,15 @@ export default function App() {
   useZenEscape()
   // En modo zen se ocultan las barras de menús, actividad y lateral; su estado se conserva
   const zen = useViewStore((estado) => estado.zen)
-  const ajustesAbiertos = useOverlayStore((estado) => estado.open === 'settings')
+  // Ajustes y Source control cuelgan de la barra de actividad
+  const flotanteAbierto = useOverlayStore(
+    (estado) => estado.open === 'settings' || estado.open === 'sourceControl',
+  )
   const hide = useOverlayStore((estado) => estado.hide)
   // El panel de ajustes cuelga de la barra de actividad: si esta se oculta, el panel se cierra
   useEffect(() => {
-    if (zen && ajustesAbiertos) hide()
-  }, [zen, ajustesAbiertos, hide])
+    if (zen && flotanteAbierto) hide()
+  }, [zen, flotanteAbierto, hide])
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-bg text-fg">

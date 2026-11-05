@@ -5,6 +5,7 @@ import { useOverlayStore } from '@/store/overlays'
 import { useWorkspaceStore } from '@/store/workspace'
 import { Icon, type IconName } from './Icon'
 import { SettingsPopover } from './SettingsPopover'
+import { SourceControlPopover } from './SourceControlPopover'
 
 const BASE =
   'relative grid size-12 place-items-center text-on-activity opacity-80 hover:opacity-100'
@@ -24,6 +25,9 @@ export function ActivityBar() {
   const toggleOverlay = useOverlayStore((estado) => estado.toggle)
   const engranaje = useRef<HTMLButtonElement>(null)
   const contenedorAjustes = useRef<HTMLLIElement>(null)
+  const controlAbierto = useOverlayStore((estado) => estado.open === 'sourceControl')
+  const botonControl = useRef<HTMLButtonElement>(null)
+  const contenedorControl = useRef<HTMLLIElement>(null)
 
   // Elementos cuya función llega en fases posteriores
   const noDisponible = ({ etiqueta, icono }: ItemInactivo) => (
@@ -70,7 +74,26 @@ export function ActivityBar() {
             <Icon name="search" className="size-6" />
           </button>
         </li>
-        {noDisponible({ etiqueta: ui.sourceControl, icono: 'branch' })}
+        <li ref={contenedorControl} className="relative">
+          <button
+            ref={botonControl}
+            type="button"
+            aria-label={ui.sourceControl}
+            title={ui.sourceControl}
+            aria-haspopup="dialog"
+            aria-expanded={controlAbierto}
+            onClick={() => toggleOverlay('sourceControl')}
+            className={`${BASE} ${controlAbierto ? 'opacity-100' : ''}`}
+          >
+            <Icon name="branch" className="size-6" />
+          </button>
+          {controlAbierto && (
+            <SourceControlPopover
+              ancla={contenedorControl}
+              alCerrar={() => botonControl.current?.focus()}
+            />
+          )}
+        </li>
         <li>
           <a
             href={CV_FILE.url}

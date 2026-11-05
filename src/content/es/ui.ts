@@ -69,6 +69,32 @@ export const uiEs: UiStrings = {
     language: 'Idioma: español',
     previewLanguage: 'Vista previa',
   },
+  sourceControl: {
+    title: 'Control de código fuente',
+    close: 'Cerrar',
+    loading: 'Consultando GitHub…',
+    branch: 'Rama',
+    lastCommit: 'Último commit',
+    recentCommits: 'Commits recientes',
+    recentValue: (cantidad, limitado) =>
+      `${limitado ? `${cantidad}+` : cantidad} en los últimos 30 días`,
+    justNow: 'ahora mismo',
+    viewOnGithub: 'Ver en GitHub',
+    retry: 'Reintentar',
+    origin: {
+      github: 'Datos en directo de GitHub',
+      cache: 'Datos guardados hace menos de 10 minutos',
+      fallback: (fecha) => `Datos de respaldo (instantánea del ${fecha})`,
+    },
+    failures: {
+      'rate-limit':
+        'GitHub ha limitado las consultas desde esta conexión. Inténtalo más tarde.',
+      'not-found': 'No se encuentra el repositorio, o es privado.',
+      network: 'No se ha podido contactar con GitHub.',
+      invalid: 'GitHub ha respondido algo inesperado.',
+      'no-configurado': 'El repositorio no está configurado.',
+    },
+  },
   search: {
     label: 'Buscar en el portfolio',
     placeholder: 'Buscar',
@@ -145,6 +171,7 @@ export const uiEs: UiStrings = {
     zoomReset: 'Restablecer zoom',
     changeTheme: 'Cambiar tema de color',
     openSettings: 'Abrir ajustes',
+    openSourceControl: 'Control de código fuente',
     showShortcuts: 'Atajos de teclado',
     openGithub: 'Ver en GitHub',
     about: 'Acerca de',
@@ -167,6 +194,7 @@ export const uiEs: UiStrings = {
     searchPortfolio: 'buscar encontrar',
     showShortcuts: 'teclado atajos teclas',
     openSettings: 'ajustes configuracion engranaje',
+    openSourceControl: 'git github commits rama repositorio historial versiones',
     openGithub: 'repositorio codigo fuente',
     zoomIn: 'zoom tamano ampliar',
     zoomOut: 'zoom tamano reducir',

@@ -31,6 +31,7 @@ export type CommandId =
   | 'zoomReset'
   | 'changeTheme'
   | 'openSettings'
+  | 'openSourceControl'
   | 'showShortcuts'
   | 'openGithub'
   | 'about'
@@ -200,6 +201,15 @@ export const COMMANDS: Record<CommandId, CommandDef> = {
     id: 'openSettings',
     disponible: true,
     run: () => useOverlayStore.getState().show('settings'),
+  },
+  openSourceControl: {
+    id: 'openSourceControl',
+    disponible: true,
+    run: () => {
+      // El panel cuelga de la barra de actividad: en modo zen está oculta, así que se sale primero
+      useViewStore.getState().setZen(false)
+      useOverlayStore.getState().show('sourceControl')
+    },
   },
   showShortcuts: {
     id: 'showShortcuts',

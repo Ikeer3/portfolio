@@ -42,6 +42,7 @@ export const MENUS: ReadonlyArray<{ id: MenuId; entradas: readonly Entrada[] }> 
       'separador',
       'changeTheme',
       'openSettings',
+      'openSourceControl',
     ],
   },
   { id: 'go', entradas: ['goToFile', 'separador', 'nextTab', 'prevTab'] },
