@@ -22,6 +22,7 @@ function esActividad(valor: unknown): valor is RepoActivity {
     commit !== null &&
     typeof commit.mensaje === 'string' &&
     typeof commit.fecha === 'string' &&
+    (typeof commit.autor === 'string' || commit.autor === null) &&
     (typeof commit.url === 'string' || commit.url === null)
   )
 }

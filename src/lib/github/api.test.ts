@@ -12,7 +12,11 @@ const json = (cuerpo: unknown, init: ResponseInit = {}) =>
 
 const commit = (dias: number, mensaje = 'feat: algo\n\ncuerpo largo') => ({
   html_url: 'https://github.com/Ikeer3/portfolio/commit/abc',
-  commit: { message: mensaje, committer: { date: hace(dias) } },
+  commit: {
+    message: mensaje,
+    author: { name: 'Iker Santos' },
+    committer: { date: hace(dias) },
+  },
 })
 
 // Responde según la URL: la del repositorio y la de sus commits
@@ -33,6 +37,7 @@ describe('fetchRepoActivity', () => {
     const datos = await fetchRepoActivity(REPO, { fetchFn, ahora: AHORA })
     expect(datos.rama).toBe('main')
     expect(datos.ultimoCommit.mensaje).toBe('feat: algo')
+    expect(datos.ultimoCommit.autor).toBe('Iker Santos')
     expect(datos.ultimoCommit.url).toBe('https://github.com/Ikeer3/portfolio/commit/abc')
     expect(datos.commitsRecientes).toBe(3) // el de hace 45 días queda fuera de los 30
     expect(datos.limitado).toBe(false)
@@ -46,6 +51,18 @@ describe('fetchRepoActivity', () => {
     expect(urls).toContain(
       'https://api.github.com/repos/Ikeer3/portfolio/commits?per_page=100',
     )
+  })
+
+  it('si el commit no trae autor, queda como null en lugar de fallar', async () => {
+    const sinAutor = {
+      html_url: 'u',
+      commit: { message: 'x', committer: { date: hace(1) } },
+    }
+    const datos = await fetchRepoActivity(REPO, {
+      fetchFn: simular({ default_branch: 'main' }, [sinAutor]),
+      ahora: AHORA,
+    })
+    expect(datos.ultimoCommit.autor).toBeNull()
   })
 
   it('si los 100 commits del tope caen dentro del plazo, avisa de que puede haber más', async () => {

@@ -4,6 +4,7 @@ export interface RepoActivity {
   ultimoCommit: {
     mensaje: string // primera línea del mensaje
     fecha: string // ISO 8601
+    autor: string | null // quién lo hizo (en proyectos de grupo puede ser otra persona)
     url: string | null
   }
   commitsRecientes: number // commits de los últimos 30 días

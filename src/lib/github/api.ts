@@ -73,10 +73,12 @@ function interpretar(repo: unknown, commits: unknown, ahora: Date): RepoActivity
   const recientes = fechas.filter((f) => f !== null && Date.parse(f) >= limite).length
   const url =
     typeof datosPrimero['html_url'] === 'string' ? datosPrimero['html_url'] : null
+  const datosAutor = esObjeto(commit['author']) ? commit['author'] : {}
+  const autor = typeof datosAutor['name'] === 'string' ? datosAutor['name'] : null
 
   return {
     rama: repo['default_branch'],
-    ultimoCommit: { mensaje: mensaje.split('\n')[0] ?? mensaje, fecha, url },
+    ultimoCommit: { mensaje: mensaje.split('\n')[0] ?? mensaje, fecha, autor, url },
     commitsRecientes: recientes,
     // La API entrega como mucho 100 por página: si están todos dentro del plazo, puede haber más
     limitado: commits.length >= POR_PAGINA && recientes >= POR_PAGINA,

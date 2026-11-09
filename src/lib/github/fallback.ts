@@ -7,6 +7,7 @@ export const FALLBACK_ACTIVITY: RepoActivity = {
   ultimoCommit: {
     mensaje: 'docs: cerrar fase 6 en PROGRESS.md',
     fecha: '2026-11-02T07:47:50Z',
+    autor: 'Iker Santos',
     url: null,
   },
   commitsRecientes: 100,
