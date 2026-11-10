@@ -73,8 +73,11 @@ export const uiEs: UiStrings = {
     title: 'Control de código fuente',
     close: 'Cerrar',
     loading: 'Consultando GitHub…',
+    repository: 'Repositorio',
     branch: 'Rama',
     lastCommit: 'Último commit',
+    commitBy: (autor) => `por ${autor}`,
+    noData: 'No hay datos que mostrar de este repositorio.',
     recentCommits: 'Commits recientes',
     recentValue: (cantidad, limitado) =>
       `${limitado ? `${cantidad}+` : cantidad} en los últimos 30 días`,

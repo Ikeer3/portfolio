@@ -281,3 +281,199 @@ describe('interacción', () => {
     expect(panel()).toBeInTheDocument()
   })
 })
+
+// Respuestas distintas según el repositorio que se pida
+type Repositorio = { rama: string; mensaje: string; autor: string } | number
+function simularVarios(
+  repos: Record<string, Repositorio>,
+  retrasos: Record<string, Promise<void>> = {},
+) {
+  const falso = vi.fn(async (url: string) => {
+    const nombre = /\/repos\/[^/]+\/([^/?]+)/.exec(url)?.[1] ?? ''
+    await retrasos[nombre]
+    const repo = repos[nombre]
+    if (repo === undefined || typeof repo === 'number') {
+      return new Response('{}', { status: repo ?? 404 })
+    }
+    return url.includes('/commits')
+      ? new Response(
+          JSON.stringify([
+            {
+              html_url: 'u',
+              commit: {
+                message: repo.mensaje,
+                author: { name: repo.autor },
+                committer: { date: haceHoras(5) },
+              },
+            },
+          ]),
+        )
+      : new Response(JSON.stringify({ default_branch: repo.rama }))
+  })
+  vi.stubGlobal('fetch', falso)
+  return falso
+}
+
+const PORTFOLIO = { rama: 'main', mensaje: 'feat: portfolio', autor: 'Iker Santos' }
+const FLOTA = {
+  rama: 'master',
+  mensaje: 'Disparos terminado',
+  autor: 'Compañera de clase',
+}
+const COCHES = { rama: 'main', mensaje: 'Carreras listas', autor: 'Otro compañero' }
+const selector = () => within(panel()).getByRole('combobox', { name: 'Repositorio' })
+
+describe('selector de repositorio', () => {
+  it('ofrece el portfolio y los repositorios de los proyectos, con el portfolio elegido', async () => {
+    simularVarios({ portfolio: PORTFOLIO })
+    const usuario = userEvent.setup()
+    render(<App />)
+    await usuario.click(boton())
+    const opciones = within(selector()).getAllByRole('option')
+    expect(opciones.map((o) => o.textContent)).toEqual([
+      'portfolio',
+      'competicionCochesDAM',
+      'hundirFlota',
+      'moodboardGrid',
+    ])
+    expect(selector()).toHaveValue('Ikeer3/portfolio')
+    await within(panel()).findByText('feat: portfolio')
+  })
+
+  it('al elegir otro repositorio consulta ese y muestra su rama, su commit y su autor', async () => {
+    const falso = simularVarios({ portfolio: PORTFOLIO, hundirFlota: FLOTA })
+    const usuario = userEvent.setup()
+    render(<App />)
+    await usuario.click(boton())
+    await within(panel()).findByText('feat: portfolio')
+    await usuario.selectOptions(selector(), 'hundirFlota')
+    await within(panel()).findByText('Disparos terminado')
+    expect(within(panel()).getByText('master')).toBeInTheDocument()
+    expect(within(panel()).getByText(/por Compañera de clase/)).toBeInTheDocument()
+    const urls = falso.mock.calls.map(([url]) => url)
+    expect(urls).toContain('https://api.github.com/repos/Ikeer3/hundirFlota')
+    expect(urls).toContain(
+      'https://api.github.com/repos/Ikeer3/hundirFlota/commits?per_page=100',
+    )
+  })
+
+  it('«Ver en GitHub» apunta al repositorio elegido', async () => {
+    simularVarios({ portfolio: PORTFOLIO, hundirFlota: FLOTA })
+    const usuario = userEvent.setup()
+    render(<App />)
+    await usuario.click(boton())
+    await within(panel()).findByText('feat: portfolio')
+    await usuario.selectOptions(selector(), 'hundirFlota')
+    await within(panel()).findByText('Disparos terminado')
+    expect(within(panel()).getByRole('link', { name: /ver en github/i })).toHaveAttribute(
+      'href',
+      'https://github.com/Ikeer3/hundirFlota',
+    )
+  })
+
+  it('el autor del portfolio también se muestra', async () => {
+    simularVarios({ portfolio: PORTFOLIO })
+    const usuario = userEvent.setup()
+    render(<App />)
+    await usuario.click(boton())
+    expect(await within(panel()).findByText(/por Iker Santos/)).toBeInTheDocument()
+  })
+
+  it('si falla un repositorio sin instantánea, dice que no hay datos y no enseña los del portfolio', async () => {
+    simularVarios({ portfolio: PORTFOLIO, hundirFlota: 404 })
+    const usuario = userEvent.setup()
+    render(<App />)
+    await usuario.click(boton())
+    await within(panel()).findByText('feat: portfolio')
+    await usuario.selectOptions(selector(), 'hundirFlota')
+    await within(panel()).findByText('No se encuentra el repositorio, o es privado.')
+    expect(
+      within(panel()).getByText('No hay datos que mostrar de este repositorio.'),
+    ).toBeInTheDocument()
+    expect(within(panel()).queryByText('feat: portfolio')).not.toBeInTheDocument()
+    expect(
+      within(panel()).queryByText('docs: cerrar fase 6 en PROGRESS.md'),
+    ).not.toBeInTheDocument()
+    expect(
+      within(panel()).getByRole('button', { name: 'Reintentar' }),
+    ).toBeInTheDocument()
+  })
+
+  it('el portfolio sigue teniendo su instantánea de respaldo si falla', async () => {
+    simularVarios({ portfolio: 500 })
+    const usuario = userEvent.setup()
+    render(<App />)
+    await usuario.click(boton())
+    await within(panel()).findByText('No se ha podido contactar con GitHub.')
+    expect(
+      within(panel()).getByText('docs: cerrar fase 6 en PROGRESS.md'),
+    ).toBeInTheDocument()
+  })
+
+  it('cada repositorio se guarda en la caché por separado: volver a uno ya visto no consulta', async () => {
+    const falso = simularVarios({ portfolio: PORTFOLIO, hundirFlota: FLOTA })
+    const usuario = userEvent.setup()
+    render(<App />)
+    await usuario.click(boton())
+    await within(panel()).findByText('feat: portfolio')
+    await usuario.selectOptions(selector(), 'hundirFlota')
+    await within(panel()).findByText('Disparos terminado')
+    expect(falso).toHaveBeenCalledTimes(4)
+    await usuario.selectOptions(selector(), 'portfolio')
+    await within(panel()).findByText('Datos guardados hace menos de 10 minutos')
+    expect(within(panel()).getByText('feat: portfolio')).toBeInTheDocument()
+    expect(falso).toHaveBeenCalledTimes(4)
+  })
+
+  it('una respuesta lenta de un repositorio anterior no pisa la del que se eligió después', async () => {
+    let soltarFlota: () => void = () => {}
+    const lenta = new Promise<void>((resolver) => (soltarFlota = resolver))
+    simularVarios(
+      { portfolio: PORTFOLIO, hundirFlota: FLOTA, competicionCochesDAM: COCHES },
+      { hundirFlota: lenta },
+    )
+    const usuario = userEvent.setup()
+    render(<App />)
+    await usuario.click(boton())
+    await within(panel()).findByText('feat: portfolio')
+    await usuario.selectOptions(selector(), 'hundirFlota') // su respuesta tarda
+    await usuario.selectOptions(selector(), 'competicionCochesDAM') // esta llega enseguida
+    await within(panel()).findByText('Carreras listas')
+    await act(async () => soltarFlota())
+    expect(within(panel()).getByText('Carreras listas')).toBeInTheDocument()
+    expect(within(panel()).queryByText('Disparos terminado')).not.toBeInTheDocument()
+  })
+
+  it('«Reintentar» consulta de nuevo el repositorio que está elegido', async () => {
+    let falla = true
+    const falso = vi.fn(async (url: string) => {
+      if (falla) return new Response('{}', { status: 500 })
+      return url.includes('/commits')
+        ? new Response(
+            JSON.stringify([
+              {
+                html_url: 'u',
+                commit: {
+                  message: 'ya va',
+                  author: { name: 'Yo' },
+                  committer: { date: haceHoras(1) },
+                },
+              },
+            ]),
+          )
+        : new Response(JSON.stringify({ default_branch: 'main' }))
+    })
+    vi.stubGlobal('fetch', falso)
+    const usuario = userEvent.setup()
+    render(<App />)
+    await usuario.click(boton())
+    await usuario.selectOptions(selector(), 'moodboardGrid')
+    await within(panel()).findByText('No hay datos que mostrar de este repositorio.')
+    falla = false
+    await usuario.click(within(panel()).getByRole('button', { name: 'Reintentar' }))
+    await within(panel()).findByText('ya va')
+    expect(
+      falso.mock.calls.some(([url]) => String(url).includes('moodboardGrid/commits')),
+    ).toBe(true)
+  })
+})

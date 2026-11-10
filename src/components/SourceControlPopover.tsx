@@ -1,8 +1,9 @@
-import { useMemo, type RefObject } from 'react'
-import { GITHUB_REPO, GITHUB_USER } from '@/config'
-import { useUi } from '@/content'
+import { useMemo, useState, type RefObject } from 'react'
+import { GITHUB_REPO } from '@/config'
+import { useContent, useUi } from '@/content'
 import { useRepoActivity } from '@/hooks/useRepoActivity'
 import { parseRepo, repoUrl } from '@/lib/github/repo'
+import { getRepoOptions } from '@/lib/github/repos'
 import { formatFullDate, formatRelative } from '@/lib/relativeTime'
 import { AnchoredPopover } from './AnchoredPopover'
 import { Icon } from './Icon'
@@ -13,13 +14,29 @@ interface SourceControlPopoverProps {
   ancla: RefObject<HTMLElement | null>
 }
 
-// Panel de «Source control»: rama, último commit y commits recientes del repositorio, con datos
-// reales de la API pública de GitHub y una instantánea de respaldo si algo falla
+// Panel de «Source control»: rama, último commit y commits recientes del repositorio elegido,
+// con datos reales de la API pública de GitHub. El del portfolio tiene además una instantánea
+// de respaldo; los demás informan de que no hay datos si la consulta falla.
 export function SourceControlPopover({ alCerrar, ancla }: SourceControlPopoverProps) {
   const ui = useUi().sourceControl
-  const { estado, reintentar } = useRepoActivity()
-  const repo = useMemo(() => parseRepo(GITHUB_REPO), [])
-  const enlace = repo ? repoUrl(repo) : `https://github.com/${GITHUB_USER}`
+  const { projects } = useContent()
+  const opciones = useMemo(() => getRepoOptions(GITHUB_REPO, projects), [projects])
+  const [elegido, setElegido] = useState(opciones[0]?.valor ?? GITHUB_REPO)
+  const { estado, reintentar } = useRepoActivity(elegido)
+  const referencia = parseRepo(elegido)
+  const enlace = referencia ? repoUrl(referencia) : 'https://github.com'
+  const resultado = estado.fase === 'listo' ? estado.resultado : null
+  const datos = resultado && resultado.estado !== 'sin-datos' ? resultado.datos : null
+  const causa = resultado && resultado.estado !== 'ok' ? resultado.causa : null
+  // De dónde vienen los datos que se muestran: GitHub en directo, la caché o la instantánea
+  const textoOrigen =
+    resultado?.estado === 'ok'
+      ? resultado.origen === 'cache'
+        ? ui.origin.cache
+        : ui.origin.github
+      : resultado?.estado === 'respaldo'
+        ? ui.origin.fallback(formatFullDate(resultado.datos.ultimoCommit.fecha))
+        : null
 
   return (
     <AnchoredPopover
@@ -30,74 +47,84 @@ export function SourceControlPopover({ alCerrar, ancla }: SourceControlPopoverPr
       alineacion="arriba"
     >
       <div className="flex flex-col gap-3 px-4 py-3 text-[0.8125rem]">
-        {estado.fase === 'cargando' ? (
+        <div className="flex flex-col gap-1">
+          <label htmlFor="selector-repositorio" className="text-xs text-fg-muted">
+            {ui.repository}
+          </label>
+          <select
+            id="selector-repositorio"
+            value={elegido}
+            onChange={(evento) => setElegido(evento.target.value)}
+            className="rounded border border-line bg-bg px-2 py-1.5 text-fg hover:border-accent"
+          >
+            {opciones.map((opcion) => (
+              <option key={opcion.valor} value={opcion.valor}>
+                {opcion.etiqueta}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {estado.fase === 'cargando' && (
           <p role="status" className="text-fg-muted">
             {ui.loading}
           </p>
-        ) : (
-          <>
-            {estado.resultado.estado === 'respaldo' && (
-              <div role="status" className="rounded border border-line bg-bg p-3">
-                <p className="text-fg">{ui.failures[estado.resultado.causa]}</p>
-                {estado.resultado.causa !== 'no-configurado' && (
-                  <button
-                    type="button"
-                    onClick={reintentar}
-                    className="mt-2 rounded border border-line px-3 py-1 hover:border-accent hover:bg-hover"
-                  >
-                    {ui.retry}
-                  </button>
-                )}
-              </div>
-            )}
+        )}
 
+        {causa && (
+          <div role="status" className="rounded border border-line bg-bg p-3">
+            <p className="text-fg">{ui.failures[causa]}</p>
+            {causa !== 'no-configurado' && (
+              <button
+                type="button"
+                onClick={reintentar}
+                className="mt-2 rounded border border-line px-3 py-1 hover:border-accent hover:bg-hover"
+              >
+                {ui.retry}
+              </button>
+            )}
+          </div>
+        )}
+
+        {resultado?.estado === 'sin-datos' && (
+          <p className="text-fg-muted">{ui.noData}</p>
+        )}
+
+        {datos && (
+          <>
             <dl className="flex flex-col gap-3">
               <div>
                 <dt className="text-xs text-fg-muted">{ui.branch}</dt>
                 <dd className="flex items-center gap-1.5 font-semibold">
                   <Icon name="branch" className="size-4" />
-                  {estado.resultado.datos.rama}
+                  {datos.rama}
                 </dd>
               </div>
               <div>
                 <dt className="text-xs text-fg-muted">{ui.lastCommit}</dt>
                 <dd>
                   <span className="block break-words text-fg">
-                    {estado.resultado.datos.ultimoCommit.mensaje}
+                    {datos.ultimoCommit.mensaje}
                   </span>
-                  <time
-                    dateTime={estado.resultado.datos.ultimoCommit.fecha}
-                    title={formatFullDate(estado.resultado.datos.ultimoCommit.fecha)}
-                    className="text-xs text-fg-muted"
-                  >
-                    {formatRelative(
-                      estado.resultado.datos.ultimoCommit.fecha,
-                      new Date(),
-                      ui.justNow,
-                    )}
-                  </time>
+                  <span className="text-xs text-fg-muted">
+                    <time
+                      dateTime={datos.ultimoCommit.fecha}
+                      title={formatFullDate(datos.ultimoCommit.fecha)}
+                    >
+                      {formatRelative(datos.ultimoCommit.fecha, new Date(), ui.justNow)}
+                    </time>
+                    {datos.ultimoCommit.autor &&
+                      ` · ${ui.commitBy(datos.ultimoCommit.autor)}`}
+                  </span>
                 </dd>
               </div>
               <div>
                 <dt className="text-xs text-fg-muted">{ui.recentCommits}</dt>
-                <dd>
-                  {ui.recentValue(
-                    estado.resultado.datos.commitsRecientes,
-                    estado.resultado.datos.limitado,
-                  )}
-                </dd>
+                <dd>{ui.recentValue(datos.commitsRecientes, datos.limitado)}</dd>
               </div>
             </dl>
 
-            <p className="text-xs text-fg-muted">
-              {estado.resultado.estado === 'respaldo'
-                ? ui.origin.fallback(
-                    formatFullDate(estado.resultado.datos.ultimoCommit.fecha),
-                  )
-                : estado.resultado.origen === 'cache'
-                  ? ui.origin.cache
-                  : ui.origin.github}
-            </p>
+            <p className="text-xs text-fg-muted">{textoOrigen}</p>
           </>
         )}
 

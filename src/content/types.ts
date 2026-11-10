@@ -57,8 +57,11 @@ export interface UiStrings {
     title: string
     close: string
     loading: string
+    repository: string
     branch: string
     lastCommit: string
+    commitBy: (autor: string) => string
+    noData: string
     recentCommits: string
     recentValue: (cantidad: number, limitado: boolean) => string
     justNow: string
