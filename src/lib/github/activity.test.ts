@@ -114,4 +114,20 @@ describe('loadRepoActivity', () => {
       causa: 'network',
     })
   })
+
+  it('sin instantánea de respaldo (repositorios distintos del principal) informa de que no hay datos', async () => {
+    const fetchFn = vi.fn(async () => new Response('{}', { status: 404 }))
+    const resultado = await loadRepoActivity('Ikeer3/hundirFlota', {
+      fetchFn,
+      ahora: AHORA,
+      respaldo: null,
+    })
+    expect(resultado).toEqual({ estado: 'sin-datos', causa: 'not-found' })
+    const sinConfigurar = await loadRepoActivity('sin-barra', {
+      fetchFn,
+      ahora: AHORA,
+      respaldo: null,
+    })
+    expect(sinConfigurar).toEqual({ estado: 'sin-datos', causa: 'no-configurado' })
+  })
 })

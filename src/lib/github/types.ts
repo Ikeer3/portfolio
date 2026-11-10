@@ -28,3 +28,5 @@ export class GithubError extends Error {
 export type ResultadoActividad =
   | { estado: 'ok'; datos: RepoActivity; origen: 'github' | 'cache' }
   | { estado: 'respaldo'; datos: RepoActivity; causa: CausaFallo }
+  // Sin datos reales ni instantánea que mostrar (repositorios distintos del principal)
+  | { estado: 'sin-datos'; causa: CausaFallo }
