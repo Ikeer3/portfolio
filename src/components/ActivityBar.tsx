@@ -11,6 +11,9 @@ const BASE =
   'relative grid size-12 place-items-center text-on-activity opacity-80 hover:opacity-100'
 const ACTIVO =
   'aria-pressed:opacity-100 aria-pressed:shadow-[inset_2px_0_0_var(--accent)]'
+// Los paneles flotantes (Source control y Ajustes) marcan su icono con la misma línea de acento
+const ACTIVO_FLOTANTE =
+  'aria-expanded:opacity-100 aria-expanded:shadow-[inset_2px_0_0_var(--accent)]'
 
 interface ItemInactivo {
   etiqueta: string
@@ -27,6 +30,8 @@ export function ActivityBar() {
   const contenedorAjustes = useRef<HTMLLIElement>(null)
   const controlAbierto = useOverlayStore((estado) => estado.open === 'sourceControl')
   const botonControl = useRef<HTMLButtonElement>(null)
+  // Mientras hay un panel flotante abierto, la línea de acento pasa a su icono
+  const flotanteAbierto = ajustesAbiertos || controlAbierto
   const contenedorControl = useRef<HTMLLIElement>(null)
 
   // Elementos cuya función llega en fases posteriores
@@ -55,7 +60,9 @@ export function ActivityBar() {
             type="button"
             aria-label={ui.explorer}
             title={ui.explorer}
-            aria-pressed={sidebarVisible && sidebarView === 'explorer'}
+            aria-pressed={
+              sidebarVisible && sidebarView === 'explorer' && !flotanteAbierto
+            }
             onClick={() => showSidebarView('explorer')}
             className={`${BASE} ${ACTIVO}`}
           >
@@ -67,7 +74,7 @@ export function ActivityBar() {
             type="button"
             aria-label={ui.search}
             title={ui.search}
-            aria-pressed={sidebarVisible && sidebarView === 'search'}
+            aria-pressed={sidebarVisible && sidebarView === 'search' && !flotanteAbierto}
             onClick={() => showSidebarView('search')}
             className={`${BASE} ${ACTIVO}`}
           >
@@ -83,7 +90,7 @@ export function ActivityBar() {
             aria-haspopup="dialog"
             aria-expanded={controlAbierto}
             onClick={() => toggleOverlay('sourceControl')}
-            className={`${BASE} ${controlAbierto ? 'opacity-100' : ''}`}
+            className={`${BASE} ${ACTIVO_FLOTANTE}`}
           >
             <Icon name="branch" className="size-6" />
           </button>
@@ -117,7 +124,7 @@ export function ActivityBar() {
             aria-haspopup="dialog"
             aria-expanded={ajustesAbiertos}
             onClick={() => toggleOverlay('settings')}
-            className={`${BASE} ${ajustesAbiertos ? 'opacity-100' : ''}`}
+            className={`${BASE} ${ACTIVO_FLOTANTE}`}
           >
             <Icon name="sliders" className="size-6" />
           </button>
