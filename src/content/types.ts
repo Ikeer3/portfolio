@@ -53,6 +53,31 @@ export interface UiStrings {
     language: string
     previewLanguage: string
   }
+  terminal: {
+    welcome: readonly string[]
+    unknown: (comando: string) => string
+    didYouMean: (sugerencia: string) => string
+    hint: string
+    // Descripción de cada comando para «help» (una por comando registrado)
+    comandos: Record<string, string>
+    help: { title: string; tips: readonly string[] }
+    cv: { downloading: (archivo: string) => string }
+    theme: {
+      current: (nombre: string) => string
+      available: string
+      changed: (nombre: string) => string
+      unknown: (valor: string) => string
+      usage: string
+    }
+    open: {
+      opened: (nombre: string) => string
+      usage: string
+      unknown: (valor: string) => string
+      available: string
+    }
+    cat: { usage: string; unknown: (valor: string) => string }
+    play: { soon: string; usage: string; unknownGame: (valor: string) => string }
+  }
   sourceControl: {
     title: string
     close: string
