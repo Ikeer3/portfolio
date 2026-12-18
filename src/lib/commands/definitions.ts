@@ -1,5 +1,5 @@
 import { getContent, getUi } from '@/content'
-import { CV_FILE } from '@/content/files'
+import { downloadCv } from '@/lib/cv'
 import { GITHUB_REPO } from '@/config'
 import { useOverlayStore } from '@/store/overlays'
 import { useSearchStore } from '@/store/search'
@@ -56,15 +56,6 @@ export interface CommandDef {
 const workspace = () => useWorkspaceStore.getState()
 const avisar = (mensaje: string) => useToastStore.getState().show(mensaje)
 const hayPestanas = () => workspace().tabs.length > 0
-
-function descargarCv(): void {
-  const enlace = document.createElement('a')
-  enlace.href = CV_FILE.url
-  enlace.download = CV_FILE.nombre
-  document.body.appendChild(enlace)
-  enlace.click()
-  enlace.remove()
-}
 
 async function copiarCorreo(): Promise<void> {
   const ui = getUi().toasts
@@ -133,7 +124,7 @@ export const COMMANDS: Record<CommandId, CommandDef> = {
     habilitado: () => workspace().tabs.length > 1,
     run: () => workspace().prevTab(),
   },
-  downloadCv: { id: 'downloadCv', disponible: true, rapida: true, run: descargarCv },
+  downloadCv: { id: 'downloadCv', disponible: true, rapida: true, run: downloadCv },
   searchPortfolio: {
     id: 'searchPortfolio',
     disponible: true,
