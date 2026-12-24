@@ -5,7 +5,7 @@ Permite retomar el trabajo en una conversación nueva sin perder el hilo.
 
 ## Estado actual
 
-- **Fase actual:** 8 · Terminal y comandos (pendiente de empezar)
+- **Fase actual:** 8 · Terminal y comandos, dividida en 8A (lógica, hecha), 8B (panel visible y atajos) y 8C (Tab, Problems y Output)
 - **Fases completadas:** 1, 2, 3, 4, 5, 6, 7
 - **Producción:** https://portfolio-iker-santos.vercel.app
 - **Repositorio:** https://github.com/Ikeer3/portfolio
@@ -104,6 +104,12 @@ Permite retomar el trabajo en una conversación nueva sin perder el hilo.
 - Selector de repositorio (a petición de Iker): el desplegable «Repositorio» del panel ofrece `portfolio` y los repositorios de los proyectos (`getRepoOptions` los deriva de los enlaces de tipo `repo` de `src/content/es/projects.ts`: añadir un proyecto con su repositorio lo añade al selector). Solo el del portfolio tiene instantánea de respaldo; los demás muestran «No hay datos que mostrar» si la consulta falla. Cada repositorio tiene su caché de 10 minutos y las respuestas atrasadas se descartan (`useRepoActivity`). El último commit muestra su autor, porque en `competicionCochesDAM` y `hundirFlota` (trabajos de grupo) puede ser de un compañero.
 - `AnchoredPopover` es la base común de los paneles flotantes de la barra de actividad (Ajustes y Source control).
 - `.env.example` documenta `VITE_GITHUB_REPO`; también conviene definirla en Vercel (ya figura `Ikeer3/portfolio`).
+
+- Terminal, parte 8A (`src/lib/terminal/`): analizador de líneas con comillas (`parser.ts`), historial ↑/↓ inmutable con borrador (`history.ts`), motor (`run.ts`: busca el comando por nombre o alias sin distinguir mayúsculas, sugiere «¿quisiste decir…?» y nunca lanza errores) y 12 comandos como módulos independientes en `commands/` (`help`, `about`, `skills`, `projects`, `contact`, `cv`, `theme`, `ls`, `open`, `cat`, `play`, `clear`). Para añadir uno: crear el módulo, registrarlo en `commands/index.ts` y escribir su descripción en `ui.terminal.comandos`. `about`, `skills`, `projects`, `contact` y `cat` leen de los mismos datos que las páginas (`cat` usa el índice de la búsqueda).
+- Los comandos de la terminal no importan el registro de comandos de la interfaz (`src/lib/commands`) para evitar dependencias circulares; `cv` usa `src/lib/cv.ts`.
+- `play snake` responde «Próximamente» hasta la fase 10.
+- Pendiente de 8B: estado (`src/store/terminal.ts`), panel inferior, activar `toggleTerminal`/`newTerminal`/`clearTerminal` (`disponible: true`) y actualizar las pruebas que dan esas opciones como «Próximamente». 8C: autocompletado con Tab, pestañas Problems y Output.
+- Lección operativa: guardar una copia del avance (zip) en cada hito y subir a GitHub con frecuencia.
 
 ## Pendientes
 
